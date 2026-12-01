@@ -158,7 +158,9 @@ jobs:
         GH_TOKEN: ${{ secrets.SYNCED_GITHUB_TOKEN_REPO }}
       run: |
         git config user.name "googlemaps-bot"
-        git config user.email "googlemaps-bot@users.noreply.github.com"
+        # The CLA check only covers the bot's google.com address (the one release-please commits with),
+        # not its noreply address.
+        git config user.email "googlemaps-bot@google.com"
         git switch -c "$BRANCH"
         for module in $MODULES; do
           git add "$module/src/main/generated/baselineProfiles/baseline-prof.txt"
