@@ -11,16 +11,16 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `90505fb` (#1869), recorded 2026-11-27T05:22:35Z.
+Measured at `fe4cdd9` (#1844), recorded 2026-12-01T04:07:09Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
 | `clustering` | 1,350/2,597 | 51.98% | `██████████░░░░░░░░░░` | 500/1,248 | 40.06% |
-| `data` | 1,954/2,969 | 65.81% | `█████████████░░░░░░░` | 1,014/2,461 | 41.20% |
+| `data` | 2,013/3,040 | 66.22% | `█████████████░░░░░░░` | 1,074/2,517 | 42.67% |
 | `heatmaps` | 253/310 | 81.61% | `████████████████░░░░` | 134/162 | 82.72% |
 | `library` | 1,358/1,512 | 89.81% | `██████████████████░░` | 416/506 | 82.21% |
 | `ui` | 122/151 | 80.79% | `████████████████░░░░` | 48/68 | 70.59% |
-| **TOTAL** | 5,037/7,539 | 66.81% | `█████████████░░░░░░░` | 2,112/4,445 | 47.51% |
+| **TOTAL** | 5,096/7,610 | 66.96% | `█████████████░░░░░░░` | 2,172/4,501 | 48.26% |
 
 ## Trend (last 30 commits)
 
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-01 | `fe4cdd9` | #1844 | 66.96% | +0.15 | fix(data): bound bitmap decoding resources |
 | 2026-11-27 | `90505fb` | #1869 | 66.81% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 3 updates |
 | 2026-11-25 | `e261b7a` | #1798 | 66.81% | +0.21 | test(library): integrate Android Maps Testing Toolkit in :library |
 | 2026-11-25 | `83a75c7` | #1868 | 66.60% | 0.00 | build(deps): bump the github-actions-minor-and-patch group with 2 updates |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-10-21 | `65c222c` | #1799 | 63.05% | +1.98 | feat(clustering): add SuperClusterAlgorithm for mega-scale marker clustering and configurable badge formatting |
 | 2026-10-21 | `729bcb9` | #1829 | 61.07% | 0.00 | feat!: raise minSdk to 24 and update Maps SDK to 20.1.0 |
 | 2026-10-21 | `8887252` | #1827 | 61.07% | 0.00 | build(deps): bump com.google.android.libraries.navigation:navigation |
-| 2026-10-20 | `f1f71f2` | #1822 | 61.07% | +0.11 | feat(clustering): allow injecting coroutine contexts into ClusterManager |
