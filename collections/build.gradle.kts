@@ -25,8 +25,13 @@ android {
     lint {
         sarifOutput = layout.buildDirectory.file("reports/lint-results.sarif").get().asFile
     }
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
+
     defaultConfig {
-        compileSdk = libs.versions.compileSdk.get().toInt()
         minSdk = libs.versions.minimumSdk.get().toInt()
         testOptions.targetSdk = libs.versions.targetSdk.get().toInt()
         consumerProguardFiles("consumer-rules.pro")

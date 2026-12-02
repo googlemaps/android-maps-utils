@@ -7,6 +7,8 @@
 # --- Project Configuration ---
 # These specific versions define the Android API levels used for compilation, targeting, and minimum support.
 compileSdk = "37"
+# Compose 1.13 (BOM 2026.11.01) requires compiling against Android 37.1 or later.
+compileSdkMinor = "1"
 minimumSdk = "24"
 targetSdk = "37"
 
