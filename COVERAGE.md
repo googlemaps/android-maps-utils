@@ -11,7 +11,7 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `fe4cdd9` (#1844), recorded 2026-12-01T04:07:09Z.
+Measured at `c85ddbe` (#1874), recorded 2026-12-02T04:02:50Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-02 | `c85ddbe` | #1874 | 66.96% | 0.00 | build(deps): bump github/codeql-action/upload-sarif |
 | 2026-12-01 | `fe4cdd9` | #1844 | 66.96% | +0.15 | fix(data): bound bitmap decoding resources |
 | 2026-11-27 | `90505fb` | #1869 | 66.81% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 3 updates |
 | 2026-11-25 | `e261b7a` | #1798 | 66.81% | +0.21 | test(library): integrate Android Maps Testing Toolkit in :library |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-10-22 | `3e6935f` | #1831 | 63.05% | 0.00 | build(deps): bump com.diffplug.spotless |
 | 2026-10-21 | `65c222c` | #1799 | 63.05% | +1.98 | feat(clustering): add SuperClusterAlgorithm for mega-scale marker clustering and configurable badge formatting |
 | 2026-10-21 | `729bcb9` | #1829 | 61.07% | 0.00 | feat!: raise minSdk to 24 and update Maps SDK to 20.1.0 |
-| 2026-10-21 | `8887252` | #1827 | 61.07% | 0.00 | build(deps): bump com.google.android.libraries.navigation:navigation |
