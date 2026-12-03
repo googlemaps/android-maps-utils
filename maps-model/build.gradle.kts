@@ -20,7 +20,11 @@ plugins {
 kotlin {
     androidLibrary {
         namespace = "com.google.maps.android.model"
-        compileSdk = libs.versions.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.minimumSdk.get().toInt()
 
         withHostTestBuilder {

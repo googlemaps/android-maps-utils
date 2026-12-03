@@ -25,7 +25,11 @@ plugins {
 
 android {
     namespace = "com.google.maps.android.utils.baselineprofile"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         // Macrobenchmark and the Baseline Profile rule need API 28.

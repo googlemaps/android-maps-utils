@@ -58,7 +58,11 @@ val generateArtifactIdFile = tasks.register<GenerateArtifactIdTask>("generateArt
 kotlin {
     androidLibrary {
         namespace = "com.google.maps.android"
-        compileSdk = libs.versions.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.minimumSdk.get().toInt()
 
         // The Units API formats with the translated amu_in_* strings in androidMain/res.
@@ -109,6 +113,7 @@ kotlin {
             implementation(libs.truth)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.mockito.kotlin)
+            implementation(libs.maps.testing.robolectric)
         }
     }
 }

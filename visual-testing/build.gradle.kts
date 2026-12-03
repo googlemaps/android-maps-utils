@@ -27,10 +27,11 @@ plugins {
 
 android {
     namespace = "com.google.maps.android.visualtesting"
-    compileSdk =
-        libs.versions.compileSdk
-            .get()
-            .toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         minSdk = libs.versions.minimumSdk.get().toInt()
