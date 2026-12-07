@@ -359,3 +359,9 @@ timestamp,commit,pr,subject,suite,module,lines_covered,lines_total,line_pct,bran
 2026-12-02T06:11:40Z,d86eb2d,1875,build(deps): bump the gradle-minor-and-patch group with 8 updates,unit,library,1358,1512,89.81,416,506,82.21,7724,8467,91.22
 2026-12-02T06:11:40Z,d86eb2d,1875,build(deps): bump the gradle-minor-and-patch group with 8 updates,unit,ui,122,151,80.79,48,68,70.59,639,799,79.97
 2026-12-02T06:11:40Z,d86eb2d,1875,build(deps): bump the gradle-minor-and-patch group with 8 updates,unit,TOTAL,5096,7610,66.96,2172,4501,48.26,31066,47082,65.98
+2026-12-07T18:53:33Z,123a88d,1876,chore(deps): bump Kotlin to 2.5.0,unit,clustering,1350,2597,51.98,495,1238,39.98,7494,14169,52.89
+2026-12-07T18:53:33Z,123a88d,1876,chore(deps): bump Kotlin to 2.5.0,unit,data,2013,3040,66.22,1022,2255,45.32,13344,21038,63.43
+2026-12-07T18:53:33Z,123a88d,1876,chore(deps): bump Kotlin to 2.5.0,unit,heatmaps,253,310,81.61,134,162,82.72,1836,2071,88.65
+2026-12-07T18:53:33Z,123a88d,1876,chore(deps): bump Kotlin to 2.5.0,unit,library,1358,1512,89.81,414,504,82.14,7715,8457,91.23
+2026-12-07T18:53:33Z,123a88d,1876,chore(deps): bump Kotlin to 2.5.0,unit,ui,122,151,80.79,48,68,70.59,639,799,79.97
+2026-12-07T18:53:33Z,123a88d,1876,chore(deps): bump Kotlin to 2.5.0,unit,TOTAL,5096,7610,66.96,2113,4227,49.99,31028,46534,66.68

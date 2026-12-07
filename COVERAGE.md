@@ -11,16 +11,16 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `d86eb2d` (#1875), recorded 2026-12-02T06:11:40Z.
+Measured at `123a88d` (#1876), recorded 2026-12-07T18:53:33Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `clustering` | 1,350/2,597 | 51.98% | `██████████░░░░░░░░░░` | 500/1,248 | 40.06% |
-| `data` | 2,013/3,040 | 66.22% | `█████████████░░░░░░░` | 1,074/2,517 | 42.67% |
+| `clustering` | 1,350/2,597 | 51.98% | `██████████░░░░░░░░░░` | 495/1,238 | 39.98% |
+| `data` | 2,013/3,040 | 66.22% | `█████████████░░░░░░░` | 1,022/2,255 | 45.32% |
 | `heatmaps` | 253/310 | 81.61% | `████████████████░░░░` | 134/162 | 82.72% |
-| `library` | 1,358/1,512 | 89.81% | `██████████████████░░` | 416/506 | 82.21% |
+| `library` | 1,358/1,512 | 89.81% | `██████████████████░░` | 414/504 | 82.14% |
 | `ui` | 122/151 | 80.79% | `████████████████░░░░` | 48/68 | 70.59% |
-| **TOTAL** | 5,096/7,610 | 66.96% | `█████████████░░░░░░░` | 2,172/4,501 | 48.26% |
+| **TOTAL** | 5,096/7,610 | 66.96% | `█████████████░░░░░░░` | 2,113/4,227 | 49.99% |
 
 ## Trend (last 30 commits)
 
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-07 | `123a88d` | #1876 | 66.96% | 0.00 | chore(deps): bump Kotlin to 2.5.0 |
 | 2026-12-02 | `d86eb2d` | #1875 | 66.96% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 8 updates |
 | 2026-12-02 | `c85ddbe` | #1874 | 66.96% | 0.00 | build(deps): bump github/codeql-action/upload-sarif |
 | 2026-12-01 | `fe4cdd9` | #1844 | 66.96% | +0.15 | fix(data): bound bitmap decoding resources |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-10-28 | `2e459fd` | #1837 | 63.05% | 0.00 | build(deps): bump the github-actions-minor-and-patch group with 2 updates |
 | 2026-10-23 | `b7b09e6` | #1828 | 63.05% | 0.00 | build(deps): bump github/codeql-action/upload-sarif |
 | 2026-10-22 | `3e6935f` | #1831 | 63.05% | 0.00 | build(deps): bump com.diffplug.spotless |
-| 2026-10-21 | `65c222c` | #1799 | 63.05% | +1.98 | feat(clustering): add SuperClusterAlgorithm for mega-scale marker clustering and configurable badge formatting |
