@@ -152,10 +152,9 @@ class ClusterAlgorithmsRobolectricTest {
     fun gridAndPreCachingAlgorithms_partitionNearbyAndDistantItemsConsistentWithZoom() {
         clusterManager.algorithm = GridBasedAlgorithm()
         clusterManager.addItems(listOf(nyc1, nyc2, nyc3, bronx))
-        assertGeo(clusterManager.algorithm.getClusters(12f).sumOf { it.size } == 4)
+        assertGeo(clusterManager.algorithm.getClusters(12f).size == 2)
 
         clusterManager.algorithm = PreCachingAlgorithmDecorator(NonHierarchicalDistanceBasedAlgorithm())
-        clusterManager.addItems(listOf(nyc1, nyc2, nyc3, bronx))
         val cachedAtZoom12 = clusterManager.algorithm.getClusters(12f)
         val cachedAtZoom20 = clusterManager.algorithm.getClusters(20f)
 

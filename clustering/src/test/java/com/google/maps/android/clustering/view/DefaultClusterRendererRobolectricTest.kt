@@ -240,14 +240,16 @@ class DefaultClusterRendererRobolectricTest {
         val clickedItemInfo = mutableListOf<MutableClusterItem>()
         val longClickedItemInfo = mutableListOf<MutableClusterItem>()
 
-        val jobs = listOf(
-            launch(dispatcher) { clusterManager.clusterClickEvents().toList(clickedClusters) },
-            launch(dispatcher) { clusterManager.clusterInfoWindowClickEvents().toList(clickedClusterInfo) },
-            launch(dispatcher) { clusterManager.clusterInfoWindowLongClickEvents().toList(longClickedClusterInfo) },
-            launch(dispatcher) { clusterManager.clusterItemClickEvents().toList(clickedItems) },
-            launch(dispatcher) { clusterManager.clusterItemInfoWindowClickEvents().toList(clickedItemInfo) },
-            launch(dispatcher) { clusterManager.clusterItemInfoWindowLongClickEvents().toList(longClickedItemInfo) },
-        )
+        backgroundScope.launch(dispatcher) { clusterManager.clusterClickEvents().toList(clickedClusters) }
+        backgroundScope.launch(dispatcher) { clusterManager.clusterInfoWindowClickEvents().toList(clickedClusterInfo) }
+        backgroundScope.launch(dispatcher) {
+            clusterManager.clusterInfoWindowLongClickEvents().toList(longClickedClusterInfo)
+        }
+        backgroundScope.launch(dispatcher) { clusterManager.clusterItemClickEvents().toList(clickedItems) }
+        backgroundScope.launch(dispatcher) { clusterManager.clusterItemInfoWindowClickEvents().toList(clickedItemInfo) }
+        backgroundScope.launch(dispatcher) {
+            clusterManager.clusterItemInfoWindowLongClickEvents().toList(longClickedItemInfo)
+        }
 
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(center, 10f))
         val lowZoomClusters = clusterManager.algorithm.getClusters(10f)
@@ -279,7 +281,6 @@ class DefaultClusterRendererRobolectricTest {
                 clickedItemInfo == listOf(targetItem) &&
                 longClickedItemInfo == listOf(targetItem),
         )
-        jobs.forEach { it.cancel() }
     }
 
     @Test
