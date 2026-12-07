@@ -264,8 +264,9 @@ class GeoJsonLayerRobolectricTest {
         layer.addLayerToMap()
 
         val readdedMarker = googleMap.markers.first { it != appMarker }
+        appMarker.click()
         readdedMarker.click()
-        assertGeo(layerClicks.size == 2 && markerManager.remove(readdedMarker))
+        assertGeo(appClicks == listOf("App", "App") && layerClicks == listOf("geojson_pt", "geojson_pt"))
     }
 
     @Test

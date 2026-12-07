@@ -15,15 +15,14 @@
  */
 package com.google.maps.android.data.kml
 
-import android.app.Activity
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.robolectric.MapsRobolectricTestRunner
-import com.google.maps.android.robolectric.ktx.createTestMapView
-import com.google.maps.android.robolectric.ktx.getMapBlocking
+import com.google.maps.android.robolectric.ktx.createTestMap
 import com.google.maps.android.robolectric.ktx.groundOverlays
 import com.google.maps.android.robolectric.ktx.markers
 import com.google.maps.android.robolectric.ktx.polylines
@@ -36,7 +35,7 @@ import com.google.maps.android.robolectric.powerassert.meters
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.Robolectric
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.ByteArrayInputStream
@@ -54,17 +53,13 @@ import java.util.zip.ZipOutputStream
 @Config(sdk = [34])
 class KmlLayerRobolectricTest {
 
-    private lateinit var activity: Activity
+    private lateinit var context: Context
     private lateinit var googleMap: GoogleMap
 
     @Before
     fun setUp() {
-        activity = Robolectric.buildActivity(Activity::class.java).create().get()
-        val mapView = createTestMapView(width = 400, height = 400, activity = activity).apply {
-            onStart()
-            onResume()
-        }
-        googleMap = mapView.getMapBlocking()
+        context = RuntimeEnvironment.getApplication()
+        googleMap = createTestMap(width = 400, height = 400)
     }
 
     @Test
@@ -110,7 +105,7 @@ class KmlLayerRobolectricTest {
         val layer = kmlLayer(
             map = googleMap,
             stream = ByteArrayInputStream(kmzBytes),
-            context = activity,
+            context = context,
         )
         layer.addLayerToMap()
 
@@ -142,6 +137,7 @@ class KmlLayerRobolectricTest {
                 </Placemark>
                 <GroundOverlay>
                   <name>Campus Overlay</name>
+                  <Icon><href>overlay.png</href></Icon>
                   <LatLonBox>
                     <north>37.425</north>
                     <south>37.420</south>
@@ -157,7 +153,7 @@ class KmlLayerRobolectricTest {
         val layer = KmlLayer(
             googleMap,
             ByteArrayInputStream(kmlWithGroundOverlay.toByteArray(StandardCharsets.UTF_8)),
-            activity,
+            context,
         )
         layer.addLayerToMap()
         googleMap.assertMap(googleMap.markers.size == 1 && googleMap.groundOverlays.size == 1)
@@ -198,7 +194,7 @@ class KmlLayerRobolectricTest {
         val layer = KmlLayer(
             googleMap,
             ByteArrayInputStream(kmlDocument.toByteArray(StandardCharsets.UTF_8)),
-            activity,
+            context,
         )
         layer.addLayerToMap()
 
