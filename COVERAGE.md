@@ -11,7 +11,7 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `123a88d` (#1876), recorded 2026-12-07T18:53:33Z.
+Measured at `0529837` (#1877), recorded 2026-12-08T03:21:38Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-08 | `0529837` | #1877 | 66.96% | 0.00 | chore(deps): update dependencies (2026-12-07) |
 | 2026-12-07 | `123a88d` | #1876 | 66.96% | 0.00 | chore(deps): bump Kotlin to 2.5.0 |
 | 2026-12-02 | `d86eb2d` | #1875 | 66.96% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 8 updates |
 | 2026-12-02 | `c85ddbe` | #1874 | 66.96% | 0.00 | build(deps): bump github/codeql-action/upload-sarif |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-10-30 | `a1f53f3` | #1836 | 63.06% | +0.01 | build(deps): bump the gradle-minor-and-patch group with 2 updates |
 | 2026-10-28 | `2e459fd` | #1837 | 63.05% | 0.00 | build(deps): bump the github-actions-minor-and-patch group with 2 updates |
 | 2026-10-23 | `b7b09e6` | #1828 | 63.05% | 0.00 | build(deps): bump github/codeql-action/upload-sarif |
-| 2026-10-22 | `3e6935f` | #1831 | 63.05% | 0.00 | build(deps): bump com.diffplug.spotless |
