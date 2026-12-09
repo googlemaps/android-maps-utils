@@ -25,11 +25,11 @@ import com.google.android.gms.maps.model.Polygon
 import com.google.android.gms.maps.model.Polyline
 import com.google.maps.android.markerClickEvents
 import com.google.maps.android.robolectric.MapsRobolectricTestRunner
-import com.google.maps.android.robolectric.ktx.click
-import com.google.maps.android.robolectric.ktx.clickInfoWindow
-import com.google.maps.android.robolectric.ktx.createTestMap
-import com.google.maps.android.robolectric.ktx.longClickInfoWindow
-import com.google.maps.android.robolectric.ktx.markers
+import com.google.maps.android.robolectric.click
+import com.google.maps.android.robolectric.clickInfoWindow
+import com.google.maps.android.robolectric.createTestMap
+import com.google.maps.android.robolectric.longClickInfoWindow
+import com.google.maps.android.robolectric.markers
 import com.google.maps.android.robolectric.powerassert.assertGeo
 import com.google.maps.android.robolectric.powerassert.assertMap
 import com.google.maps.android.robolectric.powerassert.assertMarker
