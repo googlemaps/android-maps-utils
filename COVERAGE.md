@@ -11,7 +11,7 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `5a3215e` (#1878), recorded 2026-12-09T15:41:27Z.
+Measured at `ec702a0` (#1872), recorded 2026-12-09T16:27:19Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-09 | `ec702a0` | #1872 | 66.96% | 0.00 | ci: fix the Baseline Profiles PR update and its CLA check |
 | 2026-12-09 | `5a3215e` | #1878 | 66.96% | 0.00 | build(deps): bump mapsTesting from 1.0.0-rc02 to 1.0.0-rc03 |
 | 2026-12-08 | `0529837` | #1877 | 66.96% | 0.00 | chore(deps): update dependencies (2026-12-07) |
 | 2026-12-07 | `123a88d` | #1876 | 66.96% | 0.00 | chore(deps): bump Kotlin to 2.5.0 |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-11-03 | `5249dc7` | #1832 | 64.44% | +1.38 | feat: add Units API for distance and elevation conversion and formatting |
 | 2026-10-30 | `eb2b3fe` | #1839 | 63.06% | 0.00 | chore: add maintainer as code owner of workflow files |
 | 2026-10-30 | `a1f53f3` | #1836 | 63.06% | +0.01 | build(deps): bump the gradle-minor-and-patch group with 2 updates |
-| 2026-10-28 | `2e459fd` | #1837 | 63.05% | 0.00 | build(deps): bump the github-actions-minor-and-patch group with 2 updates |
