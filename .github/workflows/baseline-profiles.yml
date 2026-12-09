@@ -175,8 +175,9 @@ jobs:
         } > "$RUNNER_TEMP/body.md"
 
         # gh pr edit also reads org-level fields (projects, teams) and fails without read:org,
-        # which the bot token does not have. The REST endpoint only needs repo access.
-        pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+        # which the bot token does not have. The REST endpoint only needs repo access, and
+        # qualifying head with the repo owner and base=main prevents matching unrelated PRs.
+        pr="$(gh api -X GET "repos/${GITHUB_REPOSITORY}/pulls" -f "head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}" -f base=main -f state=open --jq '.[0].number // empty')"
         if [ -n "$pr" ]; then
           gh api --method PATCH "repos/${GITHUB_REPOSITORY}/pulls/${pr}" -F "body=@$RUNNER_TEMP/body.md" > /dev/null
         else
