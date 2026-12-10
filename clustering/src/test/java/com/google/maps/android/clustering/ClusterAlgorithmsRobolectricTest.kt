@@ -26,8 +26,8 @@ import com.google.maps.android.clustering.algo.NonHierarchicalDistanceBasedAlgor
 import com.google.maps.android.clustering.algo.NonHierarchicalViewBasedAlgorithm
 import com.google.maps.android.clustering.algo.PreCachingAlgorithmDecorator
 import com.google.maps.android.robolectric.MapsRobolectricTestRunner
-import com.google.maps.android.robolectric.ktx.createTestMapView
-import com.google.maps.android.robolectric.ktx.getMapBlocking
+import com.google.maps.android.robolectric.createTestMapView
+import com.google.maps.android.robolectric.getMapBlocking
 import com.google.maps.android.robolectric.powerassert.assertGeo
 import com.google.maps.android.robolectric.powerassert.distanceTo
 import com.google.maps.android.robolectric.powerassert.meters
