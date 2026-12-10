@@ -23,12 +23,12 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.TileOverlayOptions
 import com.google.android.gms.maps.model.TileProvider
 import com.google.maps.android.robolectric.MapsRobolectricTestRunner
-import com.google.maps.android.robolectric.ktx.createTestMap
-import com.google.maps.android.robolectric.ktx.pixelColorAt
-import com.google.maps.android.robolectric.ktx.tileOverlays
+import com.google.maps.android.robolectric.createTestMap
+import com.google.maps.android.robolectric.pixelColorAt
 import com.google.maps.android.robolectric.powerassert.assertGeo
 import com.google.maps.android.robolectric.powerassert.assertMap
 import com.google.maps.android.robolectric.powerassert.hasOverlayPixelAt
+import com.google.maps.android.robolectric.tileOverlays
 import com.google.maps.android.testing.golden.GoldenImageDiff
 import com.google.maps.android.testing.golden.captureSnapshot
 import kotlinx.coroutines.test.runTest
