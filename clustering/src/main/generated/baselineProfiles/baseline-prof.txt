@@ -35,7 +35,7 @@ PLcom/google/maps/android/clustering/algo/AbstractAlgorithm;->unlock()V
 PLcom/google/maps/android/clustering/algo/NonHierarchicalDistanceBasedAlgorithm;-><clinit>()V
 PLcom/google/maps/android/clustering/algo/NonHierarchicalDistanceBasedAlgorithm;-><init>()V
 PLcom/google/maps/android/clustering/algo/NonHierarchicalDistanceBasedAlgorithm;->access$getPROJECTION$cp()Lcom/google/maps/android/projection/SphericalMercatorProjection;
-HPLcom/google/maps/android/clustering/algo/NonHierarchicalDistanceBasedAlgorithm;->addItem(Lcom/google/maps/android/clustering/ClusterItem;)Z
+PLcom/google/maps/android/clustering/algo/NonHierarchicalDistanceBasedAlgorithm;->addItem(Lcom/google/maps/android/clustering/ClusterItem;)Z
 PLcom/google/maps/android/clustering/algo/NonHierarchicalDistanceBasedAlgorithm;->addItems(Ljava/util/Collection;)Z
 PLcom/google/maps/android/clustering/algo/NonHierarchicalDistanceBasedAlgorithm;->createBoundsFromSpan(Lcom/google/maps/android/geometry/Point;D)Lcom/google/maps/android/geometry/Bounds;
 HPLcom/google/maps/android/clustering/algo/NonHierarchicalDistanceBasedAlgorithm;->distanceSquared(Lcom/google/maps/android/geometry/Point;Lcom/google/maps/android/geometry/Point;)D
@@ -60,7 +60,7 @@ PLcom/google/maps/android/clustering/algo/PreCachingAlgorithmDecorator;->getMaxD
 PLcom/google/maps/android/clustering/algo/PreCachingAlgorithmDecorator$PrecacheRunnable;-><init>(Lcom/google/maps/android/clustering/algo/PreCachingAlgorithmDecorator;I)V
 PLcom/google/maps/android/clustering/algo/PreCachingAlgorithmDecorator$PrecacheRunnable;->run()V
 PLcom/google/maps/android/clustering/algo/ScreenBasedAlgorithmAdapter;-><init>(Lcom/google/maps/android/clustering/algo/Algorithm;)V
-PLcom/google/maps/android/clustering/algo/ScreenBasedAlgorithmAdapter;->addItem(Lcom/google/maps/android/clustering/ClusterItem;)Z
+HPLcom/google/maps/android/clustering/algo/ScreenBasedAlgorithmAdapter;->addItem(Lcom/google/maps/android/clustering/ClusterItem;)Z
 PLcom/google/maps/android/clustering/algo/ScreenBasedAlgorithmAdapter;->addItems(Ljava/util/Collection;)Z
 PLcom/google/maps/android/clustering/algo/ScreenBasedAlgorithmAdapter;->getClusters(F)Ljava/util/Set;
 PLcom/google/maps/android/clustering/algo/ScreenBasedAlgorithmAdapter;->getMaxDistanceBetweenClusteredItems()I
@@ -176,7 +176,7 @@ PLcom/google/maps/android/clustering/view/DefaultClusterRenderer$ViewModifier$$E
 PLcom/google/maps/android/geometry/Bounds;-><init>(DDDD)V
 PLcom/google/maps/android/geometry/Bounds;->contains(DD)Z
 PLcom/google/maps/android/geometry/Bounds;->contains(Lcom/google/maps/android/geometry/Bounds;)Z
-PLcom/google/maps/android/geometry/Bounds;->contains(Lcom/google/maps/android/geometry/Point;)Z
+HPLcom/google/maps/android/geometry/Bounds;->contains(Lcom/google/maps/android/geometry/Point;)Z
 PLcom/google/maps/android/geometry/Bounds;->intersects(DDDD)Z
 PLcom/google/maps/android/geometry/Bounds;->intersects(Lcom/google/maps/android/geometry/Bounds;)Z
 PLcom/google/maps/android/geometry/Point;-><init>(DD)V
@@ -192,6 +192,6 @@ HPLcom/google/maps/android/quadtree/PointQuadTree;->add(Lcom/google/maps/android
 HPLcom/google/maps/android/quadtree/PointQuadTree;->insert(DDLcom/google/maps/android/quadtree/PointQuadTree$Item;)V
 PLcom/google/maps/android/quadtree/PointQuadTree;->search(Lcom/google/maps/android/geometry/Bounds;)Ljava/util/Collection;
 PLcom/google/maps/android/quadtree/PointQuadTree;->search(Lcom/google/maps/android/geometry/Bounds;Ljava/util/Collection;)V
-HPLcom/google/maps/android/quadtree/PointQuadTree;->split()V
+PLcom/google/maps/android/quadtree/PointQuadTree;->split()V
 PLcom/google/maps/android/quadtree/PointQuadTree$Companion;-><init>()V
 PLcom/google/maps/android/quadtree/PointQuadTree$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
