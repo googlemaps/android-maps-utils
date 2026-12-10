@@ -11,16 +11,16 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `0da2851` (#1871), recorded 2026-12-10T19:48:07Z.
+Measured at `bcd8528` (#1857), recorded 2026-12-10T20:22:10Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `clustering` | 1,350/2,597 | 51.98% | `██████████░░░░░░░░░░` | 495/1,238 | 39.98% |
+| `clustering` | 1,405/2,597 | 54.10% | `███████████░░░░░░░░░` | 540/1,238 | 43.62% |
 | `data` | 2,188/3,036 | 72.07% | `██████████████░░░░░░` | 1,131/2,255 | 50.16% |
 | `heatmaps` | 284/310 | 91.61% | `██████████████████░░` | 139/162 | 85.80% |
 | `library` | 1,358/1,512 | 89.81% | `██████████████████░░` | 414/504 | 82.14% |
 | `ui` | 138/151 | 91.39% | `██████████████████░░` | 52/68 | 76.47% |
-| **TOTAL** | 5,318/7,606 | 69.92% | `██████████████░░░░░░` | 2,231/4,227 | 52.78% |
+| **TOTAL** | 5,373/7,606 | 70.64% | `██████████████░░░░░░` | 2,276/4,227 | 53.84% |
 
 ## Trend (last 30 commits)
 
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-10 | `bcd8528` | #1857 | 70.64% | +0.72 | test(clustering): integrate Android Maps Testing Toolkit in :clustering |
 | 2026-12-10 | `0da2851` | #1871 | 69.92% | +0.08 | fix(data): skip GroundOverlay without iconUrl in MapViewRenderer |
 | 2026-12-10 | `ab7ed84` | #1858 | 69.84% | +2.26 | test(data): integrate Android Maps Testing Toolkit in :data |
 | 2026-12-10 | `baa9891` | #1859 | 67.58% | +0.62 | test: integrate Android Maps Testing Toolkit in :heatmaps and :ui |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-11-10 | `4ce363e` | #1847 | 64.44% | 0.00 | fix: publish Kotlin 2.2 compatible metadata so AGP's bundled Kotlin can consume the library |
 | 2026-11-10 | `56b5c7a` | #1840 | 64.44% | 0.00 | perf: ship Baseline Profiles in the library modules |
 | 2026-11-04 | `172c0dc` | #1842 | 64.44% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 4 updates |
-| 2026-11-04 | `469f65c` | #1843 | 64.44% | 0.00 | build(deps): bump the github-actions-minor-and-patch group with 2 updates |
