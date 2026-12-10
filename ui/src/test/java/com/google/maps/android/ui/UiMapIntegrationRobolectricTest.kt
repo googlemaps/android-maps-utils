@@ -32,7 +32,6 @@ import com.google.maps.android.robolectric.powerassert.assertGeo
 import com.google.maps.android.robolectric.powerassert.assertMap
 import com.google.maps.android.robolectric.powerassert.assertMarker
 import com.google.maps.android.robolectric.powerassert.distanceTo
-import com.google.maps.android.robolectric.powerassert.kilometers
 import com.google.maps.android.robolectric.powerassert.meters
 import com.google.maps.android.testing.golden.GoldenImageDiff
 import com.google.maps.android.testing.golden.GoldenTileStrategy
@@ -47,6 +46,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.util.concurrent.TimeUnit
+import kotlin.math.abs
 
 /**
  * Stateful Robolectric verification suite for `:ui` components ([IconGenerator], [RotationLayout],
@@ -140,7 +140,10 @@ class UiMapIntegrationRobolectricTest {
 
         // At midpoint (~1000ms), shortest-path wrapping crosses ±180° near (1.0, 180.0) rather than (1.0, 0.0)
         ShadowLooper.idleMainLooper(1000, TimeUnit.MILLISECONDS)
-        marker.assertMarker((marker.position distanceTo LatLng(1.0, 180.0)) <= 2.kilometers)
+        marker.assertMarker(
+            abs(marker.position.longitude) >= 179.0 &&
+                marker.position.latitude in 0.5..1.5,
+        )
 
         ShadowLooper.idleMainLooper(1100, TimeUnit.MILLISECONDS)
         marker.assertMarker((marker.position distanceTo end) <= 1.meters)

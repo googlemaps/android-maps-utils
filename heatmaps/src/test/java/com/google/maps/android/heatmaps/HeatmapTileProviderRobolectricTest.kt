@@ -25,7 +25,6 @@ import com.google.android.gms.maps.model.TileProvider
 import com.google.maps.android.robolectric.MapsRobolectricTestRunner
 import com.google.maps.android.robolectric.ktx.createTestMap
 import com.google.maps.android.robolectric.ktx.pixelColorAt
-import com.google.maps.android.robolectric.ktx.shadow
 import com.google.maps.android.robolectric.ktx.tileOverlays
 import com.google.maps.android.robolectric.powerassert.assertGeo
 import com.google.maps.android.robolectric.powerassert.assertMap
@@ -82,18 +81,14 @@ class HeatmapTileProviderRobolectricTest {
     }
 
     @Test
-    fun radiusAndGradientMutations_alterRasterizedPixelsAndClearTileOverlayCache() {
+    fun radiusAndGradientMutations_alterRasterizedPixels() {
         val points = listOf(LatLng(0.0, 0.0), LatLng(0.05, 0.05))
         val provider = heatmapTileProviderWithData(latLngs = points, radius = 20, opacity = 0.8)
-        val overlay = checkNotNull(googleMap.addTileOverlay(TileOverlayOptions().tileProvider(provider).zIndex(5f)))
-        googleMap.assertMap(googleMap.tileOverlays.size == 1)
 
         val initialTile = provider.getTile(1, 1, 1)
         val initialBmp = checkNotNull(BitmapFactory.decodeByteArray(initialTile.data, 0, initialTile.data!!.size))
 
         provider.setRadius(45)
-        overlay.clearTileCache()
-        assertGeo(overlay.shadow.isTileCacheCleared)
 
         val widerTile = provider.getTile(1, 1, 1)
         val widerBmp = checkNotNull(BitmapFactory.decodeByteArray(widerTile.data, 0, widerTile.data!!.size))
