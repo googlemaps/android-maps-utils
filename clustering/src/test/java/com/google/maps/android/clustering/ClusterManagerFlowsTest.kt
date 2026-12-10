@@ -59,12 +59,20 @@ public class ClusterManagerFlowsTest {
         ArgumentCaptor<ClusterManager.OnClusterInfoWindowClickListener<ClusterItem>>
 
     @Captor
+    private lateinit var clusterInfoWindowCloseListener:
+        ArgumentCaptor<ClusterManager.OnClusterInfoWindowCloseListener<ClusterItem>>
+
+    @Captor
     private lateinit var clusterInfoWindowLongClickListener:
         ArgumentCaptor<ClusterManager.OnClusterInfoWindowLongClickListener<ClusterItem>>
 
     @Captor
     private lateinit var clusterItemInfoWindowClickListener:
         ArgumentCaptor<ClusterManager.OnClusterItemInfoWindowClickListener<ClusterItem>>
+
+    @Captor
+    private lateinit var clusterItemInfoWindowCloseListener:
+        ArgumentCaptor<ClusterManager.OnClusterItemInfoWindowCloseListener<ClusterItem>>
 
     @Captor
     private lateinit var clusterItemInfoWindowLongClickListener:
@@ -107,6 +115,18 @@ public class ClusterManagerFlowsTest {
     }
 
     @Test
+    public fun testClusterInfoWindowCloseEvents(): Unit = runTest {
+        val job = launch {
+            val event = clusterManager.clusterInfoWindowCloseEvents().first()
+            assertThat(event).isEqualTo(cluster)
+        }
+        advanceUntilIdle()
+        verify(clusterManager).setOnClusterInfoWindowCloseListener(clusterInfoWindowCloseListener.capture())
+        clusterInfoWindowCloseListener.value.onClusterInfoWindowClose(cluster)
+        job.cancel()
+    }
+
+    @Test
     public fun testClusterInfoWindowLongClickEvents(): Unit = runTest {
         val job = launch {
             val event = clusterManager.clusterInfoWindowLongClickEvents().first()
@@ -127,6 +147,18 @@ public class ClusterManagerFlowsTest {
         advanceUntilIdle()
         verify(clusterManager).setOnClusterItemInfoWindowClickListener(clusterItemInfoWindowClickListener.capture())
         clusterItemInfoWindowClickListener.value.onClusterItemInfoWindowClick(clusterItem)
+        job.cancel()
+    }
+
+    @Test
+    public fun testClusterItemInfoWindowCloseEvents(): Unit = runTest {
+        val job = launch {
+            val event = clusterManager.clusterItemInfoWindowCloseEvents().first()
+            assertThat(event).isEqualTo(clusterItem)
+        }
+        advanceUntilIdle()
+        verify(clusterManager).setOnClusterItemInfoWindowCloseListener(clusterItemInfoWindowCloseListener.capture())
+        clusterItemInfoWindowCloseListener.value.onClusterItemInfoWindowClose(clusterItem)
         job.cancel()
     }
 

@@ -89,6 +89,25 @@ public fun <T : ClusterItem> ClusterManager<T>.clusterInfoWindowClickEvents(): F
 }
 
 /**
+ * Returns a flow that emits when a cluster's info window is closed. Using this to observe
+ * cluster info window closes will override an existing listener (if any) to
+ * [ClusterManager.setOnClusterInfoWindowCloseListener].
+ *
+ * **Warning**: This is a cold flow wrapping a single-listener SDK callback. Concurrently subscribing
+ * multiple collectors will result in listener hijacking, and cancelling any observer will unregister
+ * the active listener completely. Always share this flow (e.g. using [kotlinx.coroutines.flow.shareIn])
+ * for multi-observer configurations.
+ */
+public fun <T : ClusterItem> ClusterManager<T>.clusterInfoWindowCloseEvents(): Flow<Cluster<T>> = callbackFlow {
+    setOnClusterInfoWindowCloseListener {
+        trySend(it)
+    }
+    awaitClose {
+        setOnClusterInfoWindowCloseListener(null)
+    }
+}
+
+/**
  * Returns a flow that emits when a cluster's info window is long clicked. Using this to observe cluster info window long clicks
  * will override an existing listener (if any) to [ClusterManager.setOnClusterInfoWindowLongClickListener].
  *
@@ -121,6 +140,25 @@ public fun <T : ClusterItem> ClusterManager<T>.clusterItemInfoWindowClickEvents(
     }
     awaitClose {
         setOnClusterItemInfoWindowClickListener(null)
+    }
+}
+
+/**
+ * Returns a flow that emits when a cluster item's info window is closed. Using this to observe
+ * cluster item info window closes will override an existing listener (if any) to
+ * [ClusterManager.setOnClusterItemInfoWindowCloseListener].
+ *
+ * **Warning**: This is a cold flow wrapping a single-listener SDK callback. Concurrently subscribing
+ * multiple collectors will result in listener hijacking, and cancelling any observer will unregister
+ * the active listener completely. Always share this flow (e.g. using [kotlinx.coroutines.flow.shareIn])
+ * for multi-observer configurations.
+ */
+public fun <T : ClusterItem> ClusterManager<T>.clusterItemInfoWindowCloseEvents(): Flow<T> = callbackFlow {
+    setOnClusterItemInfoWindowCloseListener {
+        trySend(it)
+    }
+    awaitClose {
+        setOnClusterItemInfoWindowCloseListener(null)
     }
 }
 

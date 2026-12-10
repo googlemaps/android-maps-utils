@@ -19,6 +19,7 @@ import android.content.Context
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.GoogleMap.OnCameraIdleListener
 import com.google.android.gms.maps.GoogleMap.OnInfoWindowClickListener
+import com.google.android.gms.maps.GoogleMap.OnInfoWindowCloseListener
 import com.google.android.gms.maps.GoogleMap.OnMarkerClickListener
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.Marker
@@ -66,7 +67,8 @@ public constructor(
     private val backgroundContext: CoroutineContext,
 ) : OnCameraIdleListener,
     OnMarkerClickListener,
-    OnInfoWindowClickListener {
+    OnInfoWindowClickListener,
+    OnInfoWindowCloseListener {
     public val markerCollection: MarkerManager.Collection = markerManager.newCollection()
     public val clusterMarkerCollection: MarkerManager.Collection = markerManager.newCollection()
 
@@ -79,8 +81,10 @@ public constructor(
 
     private var mOnClusterItemClickListener: OnClusterItemClickListener<T>? = null
     private var mOnClusterInfoWindowClickListener: OnClusterInfoWindowClickListener<T>? = null
+    private var mOnClusterInfoWindowCloseListener: OnClusterInfoWindowCloseListener<T>? = null
     private var mOnClusterInfoWindowLongClickListener: OnClusterInfoWindowLongClickListener<T>? = null
     private var mOnClusterItemInfoWindowClickListener: OnClusterItemInfoWindowClickListener<T>? = null
+    private var mOnClusterItemInfoWindowCloseListener: OnClusterItemInfoWindowCloseListener<T>? = null
     private var mOnClusterItemInfoWindowLongClickListener: OnClusterItemInfoWindowLongClickListener<T>? = null
     private var mOnClusterClickListener: OnClusterClickListener<T>? = null
 
@@ -155,9 +159,11 @@ public constructor(
             mRenderer.onAdd()
             mRenderer.setOnClusterClickListener(mOnClusterClickListener)
             mRenderer.setOnClusterInfoWindowClickListener(mOnClusterInfoWindowClickListener)
+            mRenderer.setOnClusterInfoWindowCloseListener(mOnClusterInfoWindowCloseListener)
             mRenderer.setOnClusterInfoWindowLongClickListener(mOnClusterInfoWindowLongClickListener)
             mRenderer.setOnClusterItemClickListener(mOnClusterItemClickListener)
             mRenderer.setOnClusterItemInfoWindowClickListener(mOnClusterItemInfoWindowClickListener)
+            mRenderer.setOnClusterItemInfoWindowCloseListener(mOnClusterItemInfoWindowCloseListener)
             mRenderer.setOnClusterItemInfoWindowLongClickListener(mOnClusterItemInfoWindowLongClickListener)
             cluster()
         }
@@ -401,6 +407,10 @@ public constructor(
         markerManager.onInfoWindowClick(marker)
     }
 
+    override fun onInfoWindowClose(marker: Marker) {
+        markerManager.onInfoWindowClose(marker)
+    }
+
     /**
      * Sets a callback that's invoked when a Cluster is tapped. Note: For this listener to function,
      * the ClusterManager must be added as a click listener to the map.
@@ -417,6 +427,14 @@ public constructor(
     public open fun setOnClusterInfoWindowClickListener(listener: OnClusterInfoWindowClickListener<T>?) {
         mOnClusterInfoWindowClickListener = listener
         mRenderer.setOnClusterInfoWindowClickListener(listener)
+    }
+
+    /**
+     * Sets a callback that's invoked when a Cluster info window is closed.
+     */
+    public open fun setOnClusterInfoWindowCloseListener(listener: OnClusterInfoWindowCloseListener<T>?) {
+        mOnClusterInfoWindowCloseListener = listener
+        mRenderer.setOnClusterInfoWindowCloseListener(listener)
     }
 
     /**
@@ -444,6 +462,14 @@ public constructor(
     public open fun setOnClusterItemInfoWindowClickListener(listener: OnClusterItemInfoWindowClickListener<T>?) {
         mOnClusterItemInfoWindowClickListener = listener
         mRenderer.setOnClusterItemInfoWindowClickListener(listener)
+    }
+
+    /**
+     * Sets a callback that's invoked when an individual ClusterItem's Info Window is closed.
+     */
+    public open fun setOnClusterItemInfoWindowCloseListener(listener: OnClusterItemInfoWindowCloseListener<T>?) {
+        mOnClusterItemInfoWindowCloseListener = listener
+        mRenderer.setOnClusterItemInfoWindowCloseListener(listener)
     }
 
     /**
@@ -477,6 +503,13 @@ public constructor(
     }
 
     /**
+     * Called when a Cluster's Info Window is closed.
+     */
+    public fun interface OnClusterInfoWindowCloseListener<T : ClusterItem> {
+        public fun onClusterInfoWindowClose(cluster: Cluster<T>)
+    }
+
+    /**
      * Called when a Cluster's Info Window is long clicked.
      */
     public fun interface OnClusterInfoWindowLongClickListener<T : ClusterItem> {
@@ -504,6 +537,13 @@ public constructor(
      */
     public fun interface OnClusterItemInfoWindowClickListener<T : ClusterItem> {
         public fun onClusterItemInfoWindowClick(item: T)
+    }
+
+    /**
+     * Called when an individual ClusterItem's Info Window is closed.
+     */
+    public fun interface OnClusterItemInfoWindowCloseListener<T : ClusterItem> {
+        public fun onClusterItemInfoWindowClose(item: T)
     }
 
     /**

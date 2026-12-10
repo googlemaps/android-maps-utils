@@ -25,6 +25,8 @@ import com.google.common.truth.Truth.assertThat
 import com.google.maps.android.clustering.algo.GridBasedAlgorithm
 import com.google.maps.android.clustering.algo.ScreenBasedAlgorithmAdapter
 import com.google.maps.android.clustering.view.ClusterRenderer
+import com.google.maps.android.clustering.view.ClusterRendererMultipleItems
+import com.google.maps.android.clustering.view.DefaultAdvancedMarkersClusterRenderer
 import com.google.maps.android.collections.MarkerManager
 import io.mockk.clearMocks
 import io.mockk.every
@@ -106,6 +108,7 @@ class ClusterManagerTest {
         clusterManager.onCameraIdle()
         clusterManager.onMarkerClick(mockMarker)
         clusterManager.onInfoWindowClick(mockMarker)
+        clusterManager.onInfoWindowClose(mockMarker)
     }
 
     @Test
@@ -113,12 +116,16 @@ class ClusterManagerTest {
         val clusterClickListener = ClusterManager.OnClusterClickListener<TestItem> { true }
         val itemClickListener = ClusterManager.OnClusterItemClickListener<TestItem> { true }
         val clusterInfoClickListener = ClusterManager.OnClusterInfoWindowClickListener<TestItem> {}
+        val clusterInfoCloseListener = ClusterManager.OnClusterInfoWindowCloseListener<TestItem> {}
         val itemInfoClickListener = ClusterManager.OnClusterItemInfoWindowClickListener<TestItem> {}
+        val itemInfoCloseListener = ClusterManager.OnClusterItemInfoWindowCloseListener<TestItem> {}
 
         clusterManager.setOnClusterClickListener(clusterClickListener)
         clusterManager.setOnClusterItemClickListener(itemClickListener)
         clusterManager.setOnClusterInfoWindowClickListener(clusterInfoClickListener)
+        clusterManager.setOnClusterInfoWindowCloseListener(clusterInfoCloseListener)
         clusterManager.setOnClusterItemInfoWindowClickListener(itemInfoClickListener)
+        clusterManager.setOnClusterItemInfoWindowCloseListener(itemInfoCloseListener)
     }
 
     @Test
@@ -190,5 +197,62 @@ class ClusterManagerTest {
 
         assertThat(markerSnippet).isNull()
         assertThat(markerZIndex).isEqualTo(10.0f)
+    }
+
+    @Test
+    fun testInfoWindowCloseListener_doesNotHijackMapListenerUntilRegistered() {
+        // DefaultClusterRenderer.onAdd() ran in setUp() without a close listener.
+        verify(exactly = 0) { map.setOnInfoWindowCloseListener(any()) }
+
+        // Swapping to ClusterRendererMultipleItems and DefaultAdvancedMarkersClusterRenderer
+        // without setting a close listener must still not register on GoogleMap.
+        clusterManager.renderer = ClusterRendererMultipleItems(context, map, clusterManager)
+        verify(exactly = 0) { map.setOnInfoWindowCloseListener(any()) }
+
+        clusterManager.renderer = DefaultAdvancedMarkersClusterRenderer(context, map, clusterManager)
+        verify(exactly = 0) { map.setOnInfoWindowCloseListener(any()) }
+
+        // Clearing with null must also not register on GoogleMap.
+        clusterManager.setOnClusterInfoWindowCloseListener(null)
+        clusterManager.setOnClusterItemInfoWindowCloseListener(null)
+        verify(exactly = 0) { map.setOnInfoWindowCloseListener(any()) }
+
+        // Registering a non-null close listener lazily registers MarkerManager on GoogleMap.
+        clusterManager.setOnClusterItemInfoWindowCloseListener {}
+        verify(exactly = 1) { map.setOnInfoWindowCloseListener(markerManager) }
+    }
+
+    @Test
+    fun testCustomClusterRenderer_withoutCloseOverrides_remainsCompatible() {
+        val legacyRenderer = object : ClusterRenderer<TestItem> {
+            override fun onClustersChanged(clusters: Set<Cluster<TestItem>>) {}
+            override fun setOnClusterClickListener(listener: ClusterManager.OnClusterClickListener<TestItem>?) {}
+            override fun setOnClusterInfoWindowClickListener(
+                listener: ClusterManager.OnClusterInfoWindowClickListener<TestItem>?,
+            ) {}
+            override fun setOnClusterInfoWindowLongClickListener(
+                listener: ClusterManager.OnClusterInfoWindowLongClickListener<TestItem>?,
+            ) {}
+            override fun setOnClusterItemClickListener(
+                listener: ClusterManager.OnClusterItemClickListener<TestItem>?,
+            ) {}
+            override fun setOnClusterItemInfoWindowClickListener(
+                listener: ClusterManager.OnClusterItemInfoWindowClickListener<TestItem>?,
+            ) {}
+            override fun setOnClusterItemInfoWindowLongClickListener(
+                listener: ClusterManager.OnClusterItemInfoWindowLongClickListener<TestItem>?,
+            ) {}
+            override fun setAnimation(animate: Boolean) {}
+            override fun setAnimationDuration(animationDurationMs: Long) {}
+            override fun onAdd() {}
+            override fun onRemove() {}
+            override fun getColor(clusterSize: Int): Int = 0
+            override fun getClusterTextAppearance(clusterSize: Int): Int = 0
+        }
+
+        clusterManager.renderer = legacyRenderer
+        clusterManager.setOnClusterInfoWindowCloseListener {}
+        clusterManager.setOnClusterItemInfoWindowCloseListener {}
+        verify(exactly = 0) { map.setOnInfoWindowCloseListener(any()) }
     }
 }
