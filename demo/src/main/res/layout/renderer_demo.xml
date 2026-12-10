@@ -155,6 +155,13 @@
             android:layout_marginTop="16dp"
             android:text="Use Advanced Markers" />
 
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switch_density_stroke_width"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Density-Scaled Strokes (dp)" />
+
     </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

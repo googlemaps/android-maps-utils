@@ -55,6 +55,8 @@ import kotlinx.coroutines.launch
  * 3.  **Layer Management**: Toggling layers (Peaks, Ranges) and handling multiple data sources.
  * 4.  **Feature Interaction**: Loading external files via the system file picker.
  * 5.  **Advanced Markers**: Toggling between legacy and Advanced Markers.
+ * 6.  **Density-Scaled Strokes**: Toggling `MapViewRenderer.strokeWidthScale` between raw pixels
+ *     (`1f`) and device display density (`resources.displayMetrics.density`).
  */
 class RendererDemoActivity :
     AppCompatActivity(),
@@ -197,6 +199,13 @@ class RendererDemoActivity :
 
         binding.switchAdvancedMarkers.setOnCheckedChangeListener { _, isChecked ->
             mapViewRenderer.useAdvancedMarkers = isChecked
+        }
+
+        val displayDensity = resources.displayMetrics.density
+        binding.switchDensityStrokeWidth.text = getString(R.string.renderer_density_scaled_strokes, displayDensity)
+        binding.switchDensityStrokeWidth.setOnCheckedChangeListener { _, isChecked ->
+            mapViewRenderer.strokeWidthScale = if (isChecked) displayDensity else 1f
+            addedLayers.toList().forEach { mapViewRenderer.addLayer(it) }
         }
     }
 
