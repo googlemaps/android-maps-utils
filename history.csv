@@ -395,3 +395,9 @@ timestamp,commit,pr,subject,suite,module,lines_covered,lines_total,line_pct,bran
 2026-12-10T19:37:07Z,baa9891,1859,test: integrate Android Maps Testing Toolkit in :heatmaps and :ui,unit,library,1358,1512,89.81,414,504,82.14,7715,8457,91.23
 2026-12-10T19:37:07Z,baa9891,1859,test: integrate Android Maps Testing Toolkit in :heatmaps and :ui,unit,ui,138,151,91.39,52,68,76.47,697,799,87.23
 2026-12-10T19:37:07Z,baa9891,1859,test: integrate Android Maps Testing Toolkit in :heatmaps and :ui,unit,TOTAL,5143,7610,67.58,2121,4227,50.18,31221,46534,67.09
+2026-12-10T19:43:46Z,ab7ed84,1858,test(data): integrate Android Maps Testing Toolkit in :data,unit,clustering,1350,2597,51.98,495,1238,39.98,7494,14169,52.89
+2026-12-10T19:43:46Z,ab7ed84,1858,test(data): integrate Android Maps Testing Toolkit in :data,unit,data,2185,3040,71.88,1120,2255,49.67,14236,21038,67.67
+2026-12-10T19:43:46Z,ab7ed84,1858,test(data): integrate Android Maps Testing Toolkit in :data,unit,heatmaps,284,310,91.61,139,162,85.8,1971,2071,95.17
+2026-12-10T19:43:46Z,ab7ed84,1858,test(data): integrate Android Maps Testing Toolkit in :data,unit,library,1358,1512,89.81,414,504,82.14,7715,8457,91.23
+2026-12-10T19:43:46Z,ab7ed84,1858,test(data): integrate Android Maps Testing Toolkit in :data,unit,ui,138,151,91.39,52,68,76.47,697,799,87.23
+2026-12-10T19:43:46Z,ab7ed84,1858,test(data): integrate Android Maps Testing Toolkit in :data,unit,TOTAL,5315,7610,69.84,2220,4227,52.52,32113,46534,69.01

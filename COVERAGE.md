@@ -11,16 +11,16 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `baa9891` (#1859), recorded 2026-12-10T19:37:07Z.
+Measured at `ab7ed84` (#1858), recorded 2026-12-10T19:43:46Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `clustering` | 1,350/2,597 | 51.98% | `██████████░░░░░░░░░░` | 494/1,238 | 39.90% |
-| `data` | 2,013/3,040 | 66.22% | `█████████████░░░░░░░` | 1,022/2,255 | 45.32% |
+| `clustering` | 1,350/2,597 | 51.98% | `██████████░░░░░░░░░░` | 495/1,238 | 39.98% |
+| `data` | 2,185/3,040 | 71.88% | `██████████████░░░░░░` | 1,120/2,255 | 49.67% |
 | `heatmaps` | 284/310 | 91.61% | `██████████████████░░` | 139/162 | 85.80% |
 | `library` | 1,358/1,512 | 89.81% | `██████████████████░░` | 414/504 | 82.14% |
 | `ui` | 138/151 | 91.39% | `██████████████████░░` | 52/68 | 76.47% |
-| **TOTAL** | 5,143/7,610 | 67.58% | `██████████████░░░░░░` | 2,121/4,227 | 50.18% |
+| **TOTAL** | 5,315/7,610 | 69.84% | `██████████████░░░░░░` | 2,220/4,227 | 52.52% |
 
 ## Trend (last 30 commits)
 
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-10 | `ab7ed84` | #1858 | 69.84% | +2.26 | test(data): integrate Android Maps Testing Toolkit in :data |
 | 2026-12-10 | `baa9891` | #1859 | 67.58% | +0.62 | test: integrate Android Maps Testing Toolkit in :heatmaps and :ui |
 | 2026-12-10 | `0f8369a` | #1866 | 66.96% | 0.00 | chore: regenerate Baseline Profiles |
 | 2026-12-09 | `ec702a0` | #1872 | 66.96% | 0.00 | ci: fix the Baseline Profiles PR update and its CLA check |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-11-04 | `172c0dc` | #1842 | 64.44% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 4 updates |
 | 2026-11-04 | `469f65c` | #1843 | 64.44% | 0.00 | build(deps): bump the github-actions-minor-and-patch group with 2 updates |
 | 2026-11-04 | `831351b` | #1838 | 64.44% | 0.00 | chore: tool-neutral agent setup, AGENTS.md PR rules and agent leftovers check |
-| 2026-11-03 | `5249dc7` | #1832 | 64.44% | +1.38 | feat: add Units API for distance and elevation conversion and formatting |
