@@ -48,6 +48,7 @@ import io.mockk.verify
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Test
 import com.google.android.gms.maps.model.Polygon as MapPolygon
@@ -496,5 +497,120 @@ class MapViewRendererTest {
 
         verify(exactly = 0) { mockMap.addGroundOverlay(any()) }
         verify(exactly = 1) { mockMap.addMarker(any<MarkerOptions>()) }
+    }
+
+    @Test
+    fun testStrokeWidthScale_defaultsToRawPixelWidths() {
+        val mockMap = mockk<GoogleMap>(relaxed = true)
+        val mockIconProvider = mockk<IconProvider>(relaxed = true)
+        val polylineSlot = slot<PolylineOptions>()
+        val polygonSlot = slot<PolygonOptions>()
+        every { mockMap.addPolyline(capture(polylineSlot)) } returns mockk<Polyline>(relaxed = true)
+        every { mockMap.addPolygon(capture(polygonSlot)) } returns mockk<MapPolygon>(relaxed = true)
+
+        val renderer = MapViewRenderer(mockMap, mockIconProvider)
+        assertEquals(1f, renderer.strokeWidthScale, 0.001f)
+
+        val line = LineString(listOf(Point(0.0, 0.0), Point(1.0, 1.0)))
+        val polygon = Polygon(
+            outerBoundary = listOf(Point(0.0, 0.0), Point(1.0, 0.0), Point(1.0, 1.0), Point(0.0, 0.0)),
+            innerBoundaries = emptyList(),
+        )
+        renderer.addFeature(Feature(geometry = line, style = LineStyle(width = 2.5f)))
+        renderer.addFeature(Feature(geometry = polygon, style = PolygonStyle(strokeWidth = 3.0f)))
+
+        assertEquals(2.5f, polylineSlot.captured.width, 0.001f)
+        assertEquals(3.0f, polygonSlot.captured.strokeWidth, 0.001f)
+    }
+
+    @Test
+    fun testStrokeWidthScale_scalesPolylineAndPolygonStrokeWidthsByDensity() {
+        val mockMap = mockk<GoogleMap>(relaxed = true)
+        val mockIconProvider = mockk<IconProvider>(relaxed = true)
+        val polylineSlot = slot<PolylineOptions>()
+        val polygonSlot = slot<PolygonOptions>()
+        every { mockMap.addPolyline(capture(polylineSlot)) } returns mockk<Polyline>(relaxed = true)
+        every { mockMap.addPolygon(capture(polygonSlot)) } returns mockk<MapPolygon>(relaxed = true)
+
+        val renderer = MapViewRenderer(mockMap, mockIconProvider)
+        renderer.strokeWidthScale = 3.0f
+
+        val line = LineString(listOf(Point(0.0, 0.0), Point(1.0, 1.0)))
+        val polygon = Polygon(
+            outerBoundary = listOf(Point(0.0, 0.0), Point(1.0, 0.0), Point(1.0, 1.0), Point(0.0, 0.0)),
+            innerBoundaries = emptyList(),
+        )
+        renderer.addFeature(Feature(geometry = line, style = LineStyle(width = 2.0f)))
+        renderer.addFeature(Feature(geometry = polygon, style = PolygonStyle(strokeWidth = 1.5f)))
+
+        assertEquals(6.0f, polylineSlot.captured.width, 0.001f)
+        assertEquals(4.5f, polygonSlot.captured.strokeWidth, 0.001f)
+    }
+
+    @Test
+    fun testStrokeWidthScale_preservesZeroStrokeWidth() {
+        val mockMap = mockk<GoogleMap>(relaxed = true)
+        val mockIconProvider = mockk<IconProvider>(relaxed = true)
+        val polygonSlot = slot<PolygonOptions>()
+        every { mockMap.addPolygon(capture(polygonSlot)) } returns mockk<MapPolygon>(relaxed = true)
+
+        val renderer = MapViewRenderer(mockMap, mockIconProvider)
+        renderer.strokeWidthScale = 3.5f
+
+        val polygon = Polygon(
+            outerBoundary = listOf(Point(0.0, 0.0), Point(1.0, 0.0), Point(1.0, 1.0), Point(0.0, 0.0)),
+            innerBoundaries = emptyList(),
+        )
+        renderer.addFeature(Feature(geometry = polygon, style = PolygonStyle(strokeWidth = 0f)))
+
+        assertEquals(0f, polygonSlot.captured.strokeWidth, 0.001f)
+    }
+
+    @Test
+    fun testStrokeWidthScale_scalesKmlLineStringWidthEndToEnd() {
+        val mockMap = mockk<GoogleMap>(relaxed = true)
+        val mockIconProvider = mockk<IconProvider>(relaxed = true)
+        val polylineSlot = slot<PolylineOptions>()
+        every { mockMap.addPolyline(capture(polylineSlot)) } returns mockk<Polyline>(relaxed = true)
+
+        val kml =
+            """
+            <kml xmlns="http://www.opengis.net/kml/2.2">
+              <Document>
+                <Placemark>
+                  <name>Trail</name>
+                  <Style>
+                    <LineStyle>
+                      <width>2.0</width>
+                    </LineStyle>
+                  </Style>
+                  <LineString>
+                    <coordinates>-122.084,37.422,0 -122.080,37.425,0</coordinates>
+                  </LineString>
+                </Placemark>
+              </Document>
+            </kml>
+            """.trimIndent()
+
+        val layer = KmlMapper.toLayer(KmlParser().parse(kml.byteInputStream()))
+        val renderer = MapViewRenderer(mockMap, mockIconProvider)
+        renderer.strokeWidthScale = 3.0f
+        renderer.addLayer(layer)
+
+        assertEquals(6.0f, polylineSlot.captured.width, 0.001f)
+    }
+
+    @Test
+    fun testStrokeWidthScale_rejectsNonPositiveOrNonFiniteValues() {
+        val renderer = MapViewRenderer(mockk<GoogleMap>(relaxed = true), mockk<IconProvider>(relaxed = true))
+        renderer.strokeWidthScale = 2.0f
+
+        val invalidValues = listOf(0f, -1f, Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY)
+        for (invalid in invalidValues) {
+            assertThrows(IllegalArgumentException::class.java) {
+                renderer.strokeWidthScale = invalid
+            }
+        }
+        assertEquals(2.0f, renderer.strokeWidthScale, 0.001f)
     }
 }
