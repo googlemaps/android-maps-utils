@@ -11,16 +11,16 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `ec702a0` (#1872), recorded 2026-12-09T16:27:19Z.
+Measured at `0f8369a` (#1866), recorded 2026-12-10T09:33:50Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `clustering` | 1,350/2,597 | 51.98% | `██████████░░░░░░░░░░` | 495/1,238 | 39.98% |
+| `clustering` | 1,350/2,597 | 51.98% | `██████████░░░░░░░░░░` | 494/1,238 | 39.90% |
 | `data` | 2,013/3,040 | 66.22% | `█████████████░░░░░░░` | 1,022/2,255 | 45.32% |
 | `heatmaps` | 253/310 | 81.61% | `████████████████░░░░` | 134/162 | 82.72% |
 | `library` | 1,358/1,512 | 89.81% | `██████████████████░░` | 414/504 | 82.14% |
 | `ui` | 122/151 | 80.79% | `████████████████░░░░` | 48/68 | 70.59% |
-| **TOTAL** | 5,096/7,610 | 66.96% | `█████████████░░░░░░░` | 2,113/4,227 | 49.99% |
+| **TOTAL** | 5,096/7,610 | 66.96% | `█████████████░░░░░░░` | 2,112/4,227 | 49.96% |
 
 ## Trend (last 30 commits)
 
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-10 | `0f8369a` | #1866 | 66.96% | 0.00 | chore: regenerate Baseline Profiles |
 | 2026-12-09 | `ec702a0` | #1872 | 66.96% | 0.00 | ci: fix the Baseline Profiles PR update and its CLA check |
 | 2026-12-09 | `5a3215e` | #1878 | 66.96% | 0.00 | build(deps): bump mapsTesting from 1.0.0-rc02 to 1.0.0-rc03 |
 | 2026-12-08 | `0529837` | #1877 | 66.96% | 0.00 | chore(deps): update dependencies (2026-12-07) |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-11-04 | `831351b` | #1838 | 64.44% | 0.00 | chore: tool-neutral agent setup, AGENTS.md PR rules and agent leftovers check |
 | 2026-11-03 | `5249dc7` | #1832 | 64.44% | +1.38 | feat: add Units API for distance and elevation conversion and formatting |
 | 2026-10-30 | `eb2b3fe` | #1839 | 63.06% | 0.00 | chore: add maintainer as code owner of workflow files |
-| 2026-10-30 | `a1f53f3` | #1836 | 63.06% | +0.01 | build(deps): bump the gradle-minor-and-patch group with 2 updates |
