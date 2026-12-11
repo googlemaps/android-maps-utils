@@ -180,5 +180,6 @@ Demonstrates how to dynamically control the visual layering (stacking order) of 
     <string name="flexible_polyline_summary">Decoded points: %1$d</string>
 
     <!-- Renderer demo -->
+    <string name="renderer_density_scaled_strokes_default">Density-Scaled Strokes (dp)</string>
     <string name="renderer_density_scaled_strokes">Density-Scaled Strokes (%.1fx)</string>
 </resources>

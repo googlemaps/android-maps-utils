@@ -105,6 +105,10 @@ internal constructor(
      * `LocalDensity.current.density` in Compose) to interpret stroke widths as
      * density-independent pixels (dp) on high-DPI displays for visual parity with iOS points.
      *
+     * Changing this property only affects features added afterwards; polylines and polygons
+     * already on the map retain their previous stroke widths unless their layer or feature is
+     * re-added (for example via [addLayer] or [render]).
+     *
      * Must be a finite positive value (`> 0f`).
      */
     public var strokeWidthScale: Float = 1f
