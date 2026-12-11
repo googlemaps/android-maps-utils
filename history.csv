@@ -413,3 +413,9 @@ timestamp,commit,pr,subject,suite,module,lines_covered,lines_total,line_pct,bran
 2026-12-10T20:22:10Z,bcd8528,1857,test(clustering): integrate Android Maps Testing Toolkit in :clustering,unit,library,1358,1512,89.81,414,504,82.14,7715,8457,91.23
 2026-12-10T20:22:10Z,bcd8528,1857,test(clustering): integrate Android Maps Testing Toolkit in :clustering,unit,ui,138,151,91.39,52,68,76.47,697,799,87.23
 2026-12-10T20:22:10Z,bcd8528,1857,test(clustering): integrate Android Maps Testing Toolkit in :clustering,unit,TOTAL,5373,7606,70.64,2276,4227,53.84,32493,46521,69.85
+2026-12-11T19:42:28Z,384de13,1880,feat(data): add strokeWidthScale to MapViewRenderer for density-aware strokes,unit,clustering,1405,2597,54.1,539,1238,43.54,7848,14169,55.39
+2026-12-11T19:42:28Z,384de13,1880,feat(data): add strokeWidthScale to MapViewRenderer for density-aware strokes,unit,data,2192,3040,72.11,1140,2261,50.42,14304,21064,67.91
+2026-12-11T19:42:28Z,384de13,1880,feat(data): add strokeWidthScale to MapViewRenderer for density-aware strokes,unit,heatmaps,284,310,91.61,139,162,85.8,1971,2071,95.17
+2026-12-11T19:42:28Z,384de13,1880,feat(data): add strokeWidthScale to MapViewRenderer for density-aware strokes,unit,library,1358,1512,89.81,414,504,82.14,7715,8457,91.23
+2026-12-11T19:42:28Z,384de13,1880,feat(data): add strokeWidthScale to MapViewRenderer for density-aware strokes,unit,ui,138,151,91.39,52,68,76.47,697,799,87.23
+2026-12-11T19:42:28Z,384de13,1880,feat(data): add strokeWidthScale to MapViewRenderer for density-aware strokes,unit,TOTAL,5377,7610,70.66,2284,4233,53.96,32535,46560,69.88
