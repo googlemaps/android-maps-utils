@@ -15,6 +15,8 @@
  */
 package com.google.maps.android.collections
 
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.AdvancedMarkerOptions
@@ -32,10 +34,13 @@ import kotlin.collections.Collection as KotlinCollection
 public open class MarkerManager(map: GoogleMap) :
     MapObjectManager<Marker, MarkerManager.Collection>(map),
     GoogleMap.OnInfoWindowClickListener,
+    GoogleMap.OnInfoWindowCloseListener,
     GoogleMap.OnMarkerClickListener,
     GoogleMap.OnMarkerDragListener,
     GoogleMap.InfoWindowAdapter,
     GoogleMap.OnInfoWindowLongClickListener {
+
+    private var mInfoWindowCloseListenerRegistered: Boolean = false
 
     override fun setListenersOnUiThread() {
         mMap.setOnInfoWindowClickListener(this)
@@ -43,6 +48,19 @@ public open class MarkerManager(map: GoogleMap) :
         mMap.setOnMarkerClickListener(this)
         mMap.setOnMarkerDragListener(this)
         mMap.setInfoWindowAdapter(this)
+    }
+
+    internal fun ensureInfoWindowCloseListenerRegistered() {
+        if (mInfoWindowCloseListenerRegistered) return
+        mInfoWindowCloseListenerRegistered = true
+        val mainLooper = Looper.getMainLooper()
+        if (mainLooper == null || Looper.myLooper() == mainLooper) {
+            mMap.setOnInfoWindowCloseListener(this)
+        } else {
+            Handler(mainLooper).post {
+                mMap.setOnInfoWindowCloseListener(this)
+            }
+        }
     }
 
     public override fun newCollection(): Collection = Collection()
@@ -55,6 +73,10 @@ public open class MarkerManager(map: GoogleMap) :
 
     public override fun onInfoWindowClick(marker: Marker) {
         mAllObjects[marker]?.mInfoWindowClickListener?.onInfoWindowClick(marker)
+    }
+
+    public override fun onInfoWindowClose(marker: Marker) {
+        mAllObjects[marker]?.mInfoWindowCloseListener?.onInfoWindowClose(marker)
     }
 
     public override fun onInfoWindowLongClick(marker: Marker) {
@@ -87,6 +109,7 @@ public open class MarkerManager(map: GoogleMap) :
     /** A collection of [Marker]s on the map with its own set of listeners. */
     public open inner class Collection : MapObjectManager<Marker, Collection>.Collection() {
         internal var mInfoWindowClickListener: GoogleMap.OnInfoWindowClickListener? = null
+        internal var mInfoWindowCloseListener: GoogleMap.OnInfoWindowCloseListener? = null
         internal var mInfoWindowLongClickListener: GoogleMap.OnInfoWindowLongClickListener? = null
         internal var mMarkerClickListener: GoogleMap.OnMarkerClickListener? = null
         internal var mMarkerDragListener: GoogleMap.OnMarkerDragListener? = null
@@ -106,6 +129,20 @@ public open class MarkerManager(map: GoogleMap) :
 
         public open fun setOnInfoWindowClickListener(infoWindowClickListener: GoogleMap.OnInfoWindowClickListener?) {
             mInfoWindowClickListener = infoWindowClickListener
+        }
+
+        /**
+         * Sets a callback that is invoked when a marker's info window in this collection is closed.
+         *
+         * Passing a non-null listener lazily registers this [MarkerManager] as the map's
+         * [GoogleMap.OnInfoWindowCloseListener] so that apps that do not use collection-level
+         * close listeners can continue registering their own listener directly on [GoogleMap].
+         */
+        public open fun setOnInfoWindowCloseListener(infoWindowCloseListener: GoogleMap.OnInfoWindowCloseListener?) {
+            mInfoWindowCloseListener = infoWindowCloseListener
+            if (infoWindowCloseListener != null) {
+                ensureInfoWindowCloseListenerRegistered()
+            }
         }
 
         public open fun setOnInfoWindowLongClickListener(

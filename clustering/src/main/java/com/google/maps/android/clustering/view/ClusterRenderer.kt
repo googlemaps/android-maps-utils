@@ -20,9 +20,11 @@ import com.google.maps.android.clustering.Cluster
 import com.google.maps.android.clustering.ClusterItem
 import com.google.maps.android.clustering.ClusterManager.OnClusterClickListener
 import com.google.maps.android.clustering.ClusterManager.OnClusterInfoWindowClickListener
+import com.google.maps.android.clustering.ClusterManager.OnClusterInfoWindowCloseListener
 import com.google.maps.android.clustering.ClusterManager.OnClusterInfoWindowLongClickListener
 import com.google.maps.android.clustering.ClusterManager.OnClusterItemClickListener
 import com.google.maps.android.clustering.ClusterManager.OnClusterItemInfoWindowClickListener
+import com.google.maps.android.clustering.ClusterManager.OnClusterItemInfoWindowCloseListener
 import com.google.maps.android.clustering.ClusterManager.OnClusterItemInfoWindowLongClickListener
 
 /**
@@ -40,11 +42,15 @@ public interface ClusterRenderer<T : ClusterItem> {
 
     public fun setOnClusterInfoWindowClickListener(listener: OnClusterInfoWindowClickListener<T>?)
 
+    public fun setOnClusterInfoWindowCloseListener(listener: OnClusterInfoWindowCloseListener<T>?) {}
+
     public fun setOnClusterInfoWindowLongClickListener(listener: OnClusterInfoWindowLongClickListener<T>?)
 
     public fun setOnClusterItemClickListener(listener: OnClusterItemClickListener<T>?)
 
     public fun setOnClusterItemInfoWindowClickListener(listener: OnClusterItemInfoWindowClickListener<T>?)
+
+    public fun setOnClusterItemInfoWindowCloseListener(listener: OnClusterItemInfoWindowCloseListener<T>?) {}
 
     public fun setOnClusterItemInfoWindowLongClickListener(listener: OnClusterItemInfoWindowLongClickListener<T>?)
 

@@ -679,13 +679,14 @@ public class com/google/maps/android/collections/MapObjectManager$Collection {
 	public fun showAll ()V
 }
 
-public class com/google/maps/android/collections/MarkerManager : com/google/maps/android/collections/MapObjectManager, com/google/android/gms/maps/GoogleMap$InfoWindowAdapter, com/google/android/gms/maps/GoogleMap$OnInfoWindowClickListener, com/google/android/gms/maps/GoogleMap$OnInfoWindowLongClickListener, com/google/android/gms/maps/GoogleMap$OnMarkerClickListener, com/google/android/gms/maps/GoogleMap$OnMarkerDragListener {
+public class com/google/maps/android/collections/MarkerManager : com/google/maps/android/collections/MapObjectManager, com/google/android/gms/maps/GoogleMap$InfoWindowAdapter, com/google/android/gms/maps/GoogleMap$OnInfoWindowClickListener, com/google/android/gms/maps/GoogleMap$OnInfoWindowCloseListener, com/google/android/gms/maps/GoogleMap$OnInfoWindowLongClickListener, com/google/android/gms/maps/GoogleMap$OnMarkerClickListener, com/google/android/gms/maps/GoogleMap$OnMarkerDragListener {
 	public fun <init> (Lcom/google/android/gms/maps/GoogleMap;)V
 	public fun getInfoContents (Lcom/google/android/gms/maps/model/Marker;)Landroid/view/View;
 	public fun getInfoWindow (Lcom/google/android/gms/maps/model/Marker;)Landroid/view/View;
 	public synthetic fun newCollection ()Lcom/google/maps/android/collections/MapObjectManager$Collection;
 	public fun newCollection ()Lcom/google/maps/android/collections/MarkerManager$Collection;
 	public fun onInfoWindowClick (Lcom/google/android/gms/maps/model/Marker;)V
+	public fun onInfoWindowClose (Lcom/google/android/gms/maps/model/Marker;)V
 	public fun onInfoWindowLongClick (Lcom/google/android/gms/maps/model/Marker;)V
 	public fun onMarkerClick (Lcom/google/android/gms/maps/model/Marker;)Z
 	public fun onMarkerDrag (Lcom/google/android/gms/maps/model/Marker;)V
@@ -706,6 +707,7 @@ public class com/google/maps/android/collections/MarkerManager$Collection : com/
 	public fun getMarkers ()Ljava/util/Collection;
 	public fun setInfoWindowAdapter (Lcom/google/android/gms/maps/GoogleMap$InfoWindowAdapter;)V
 	public fun setOnInfoWindowClickListener (Lcom/google/android/gms/maps/GoogleMap$OnInfoWindowClickListener;)V
+	public fun setOnInfoWindowCloseListener (Lcom/google/android/gms/maps/GoogleMap$OnInfoWindowCloseListener;)V
 	public fun setOnInfoWindowLongClickListener (Lcom/google/android/gms/maps/GoogleMap$OnInfoWindowLongClickListener;)V
 	public fun setOnMarkerClickListener (Lcom/google/android/gms/maps/GoogleMap$OnMarkerClickListener;)V
 	public fun setOnMarkerDragListener (Lcom/google/android/gms/maps/GoogleMap$OnMarkerDragListener;)V
@@ -715,6 +717,7 @@ public final class com/google/maps/android/collections/MarkerManagerFlowsKt {
 	public static final fun addMarker (Lcom/google/maps/android/collections/MarkerManager$Collection;Lkotlin/jvm/functions/Function1;)Lcom/google/android/gms/maps/model/Marker;
 	public static final fun clickEvents (Lcom/google/maps/android/collections/MarkerManager$Collection;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun infoWindowClickEvents (Lcom/google/maps/android/collections/MarkerManager$Collection;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun infoWindowCloseEvents (Lcom/google/maps/android/collections/MarkerManager$Collection;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun infoWindowLongClickEvents (Lcom/google/maps/android/collections/MarkerManager$Collection;)Lkotlinx/coroutines/flow/Flow;
 }
 
