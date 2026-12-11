@@ -1,5 +1,17 @@
 # Changelog
 
+## [8.1.0](https://github.com/googlemaps/android-maps-utils/compare/v8.0.0...v8.1.0) (2026-12-11)
+
+
+### Features
+
+* **data:** add strokeWidthScale to MapViewRenderer for density-aware strokes ([#1880](https://github.com/googlemaps/android-maps-utils/issues/1880)) ([384de13](https://github.com/googlemaps/android-maps-utils/commit/384de1353e9225bad79a6f66625cdb16db9ef906))
+
+
+### Bug Fixes
+
+* **data:** skip GroundOverlay without iconUrl in MapViewRenderer ([#1871](https://github.com/googlemaps/android-maps-utils/issues/1871)) ([0da2851](https://github.com/googlemaps/android-maps-utils/commit/0da28518a1711782efe8f0b3ca137ee8d956bed5)), closes [#1870](https://github.com/googlemaps/android-maps-utils/issues/1870)
+
 ## [8.0.0](https://github.com/googlemaps/android-maps-utils/compare/v7.0.1...v8.0.0) (2026-12-09)
 
 
