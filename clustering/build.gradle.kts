@@ -64,6 +64,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.mockito.kotlin)
             implementation(libs.maps.testing.robolectric)
+            implementation(libs.maps.testing.golden)
         }
     }
 }

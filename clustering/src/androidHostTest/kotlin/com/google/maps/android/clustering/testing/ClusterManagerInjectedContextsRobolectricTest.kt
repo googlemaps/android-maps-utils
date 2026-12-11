@@ -25,9 +25,9 @@ import com.google.maps.android.clustering.ClusterManager
 import com.google.maps.android.clustering.view.DefaultClusterRenderer
 import com.google.maps.android.collections.MarkerManager
 import com.google.maps.android.robolectric.annotation.EnableMapsShadows
-import com.google.maps.android.robolectric.ktx.createTestMapView
-import com.google.maps.android.robolectric.ktx.getMapBlocking
-import com.google.maps.android.robolectric.ktx.markers
+import com.google.maps.android.robolectric.createTestMapView
+import com.google.maps.android.robolectric.getMapBlocking
+import com.google.maps.android.robolectric.markers
 import com.google.maps.android.robolectric.truth.assertThat
 import com.google.maps.android.robolectric.truth.meters
 import kotlinx.coroutines.ExperimentalCoroutinesApi
