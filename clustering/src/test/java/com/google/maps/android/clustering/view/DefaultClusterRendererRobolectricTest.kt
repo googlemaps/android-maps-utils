@@ -189,8 +189,8 @@ class DefaultClusterRendererRobolectricTest {
         renderClustersAndIdle(lowZoomClusters)
 
         googleMap.assertMap(
-            clusterManager.clusterMarkerCollection.getMarkers().size == 1 &&
-                clusterManager.markerCollection.getMarkers().isEmpty() &&
+            clusterManager.clusterMarkerCollection.markers.size == 1 &&
+                clusterManager.markerCollection.markers.isEmpty() &&
                 googleMap.markers.size == 1,
         )
 
@@ -210,8 +210,8 @@ class DefaultClusterRendererRobolectricTest {
         renderClustersAndIdle(highZoomClusters)
 
         googleMap.assertMap(
-            clusterManager.clusterMarkerCollection.getMarkers().isEmpty() &&
-                clusterManager.markerCollection.getMarkers().size == 6 &&
+            clusterManager.clusterMarkerCollection.markers.isEmpty() &&
+                clusterManager.markerCollection.markers.size == 6 &&
                 googleMap.markers.size == 6,
         )
 
