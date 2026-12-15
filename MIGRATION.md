@@ -29,12 +29,11 @@ This aggregator dynamically and transitively pulls all individual submodules. Al
 > [!IMPORTANT]
 > **Google Navigation SDK Compatibility**: If your project integrates the Google Navigation SDK for Android, add an exclusion for `play-services-maps` to prevent duplicate class conflicts:
 > ```kotlin
-> configurations.all {
->     if (name.contains("navigation", ignoreCase = true)) {
->         exclude(group = "com.google.android.gms", module = "play-services-maps")
->     }
+> configurations.configureEach {
+>     exclude(group = "com.google.android.gms", module = "play-services-maps")
 > }
 > ```
+> If your app uses separate product flavors for Maps vs. Navigation, scope the `exclude(...)` check to the Navigation flavor configurations (for example, `if (name.contains("navigation", ignoreCase = true))` as in `demo/build.gradle.kts`).
 
 ---
 
