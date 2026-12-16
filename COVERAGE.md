@@ -11,7 +11,7 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `b78daac` (#1884), recorded 2026-12-16T07:25:21Z.
+Measured at `eea9549` (#1883), recorded 2026-12-16T09:53:23Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-16 | `eea9549` | #1883 | 70.66% | 0.00 | build(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.1 in the github-actions-minor-and-patch group |
 | 2026-12-16 | `b78daac` | #1884 | 70.66% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 3 updates |
 | 2026-12-15 | `98a5006` | #1882 | 70.66% | 0.00 | docs: fix Navigation SDK play-services-maps exclusion snippet |
 | 2026-12-11 | `384de13` | #1880 | 70.66% | +0.02 | feat(data): add strokeWidthScale to MapViewRenderer for density-aware strokes |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-11-13 | `4df2704` | #1852 | 64.44% | 0.00 | chore(deps): bump Gradle wrapper to 9.9.1 |
 | 2026-11-12 | `b8c3b79` | #1850 | 64.44% | 0.00 | build(deps): bump the gradle-minor-and-patch group across 1 directory with 3 updates |
 | 2026-11-12 | `a1863f3` | #1853 | 64.44% | 0.00 | build(deps): bump the github-actions-minor-and-patch group across 1 directory with 3 updates |
-| 2026-11-11 | `0d39c70` | #1841 | 64.44% | 0.00 | ci: regenerate Baseline Profiles before each release |
