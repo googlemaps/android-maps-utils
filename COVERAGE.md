@@ -11,16 +11,16 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `98a5006` (#1882), recorded 2026-12-15T18:19:30Z.
+Measured at `b78daac` (#1884), recorded 2026-12-16T07:25:21Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `clustering` | 1,405/2,597 | 54.10% | `███████████░░░░░░░░░` | 540/1,238 | 43.62% |
+| `clustering` | 1,405/2,597 | 54.10% | `███████████░░░░░░░░░` | 541/1,238 | 43.70% |
 | `data` | 2,192/3,040 | 72.11% | `██████████████░░░░░░` | 1,140/2,261 | 50.42% |
 | `heatmaps` | 284/310 | 91.61% | `██████████████████░░` | 139/162 | 85.80% |
 | `library` | 1,358/1,512 | 89.81% | `██████████████████░░` | 414/504 | 82.14% |
 | `ui` | 138/151 | 91.39% | `██████████████████░░` | 52/68 | 76.47% |
-| **TOTAL** | 5,377/7,610 | 70.66% | `██████████████░░░░░░` | 2,285/4,233 | 53.98% |
+| **TOTAL** | 5,377/7,610 | 70.66% | `██████████████░░░░░░` | 2,286/4,233 | 54.00% |
 
 ## Trend (last 30 commits)
 
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-16 | `b78daac` | #1884 | 70.66% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 3 updates |
 | 2026-12-15 | `98a5006` | #1882 | 70.66% | 0.00 | docs: fix Navigation SDK play-services-maps exclusion snippet |
 | 2026-12-11 | `384de13` | #1880 | 70.66% | +0.02 | feat(data): add strokeWidthScale to MapViewRenderer for density-aware strokes |
 | 2026-12-10 | `bcd8528` | #1857 | 70.64% | +0.72 | test(clustering): integrate Android Maps Testing Toolkit in :clustering |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-11-12 | `b8c3b79` | #1850 | 64.44% | 0.00 | build(deps): bump the gradle-minor-and-patch group across 1 directory with 3 updates |
 | 2026-11-12 | `a1863f3` | #1853 | 64.44% | 0.00 | build(deps): bump the github-actions-minor-and-patch group across 1 directory with 3 updates |
 | 2026-11-11 | `0d39c70` | #1841 | 64.44% | 0.00 | ci: regenerate Baseline Profiles before each release |
-| 2026-11-10 | `4ce363e` | #1847 | 64.44% | 0.00 | fix: publish Kotlin 2.2 compatible metadata so AGP's bundled Kotlin can consume the library |
