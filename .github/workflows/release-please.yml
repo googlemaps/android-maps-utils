@@ -31,7 +31,7 @@ jobs:
     outputs:
       prs_created: ${{ steps.release.outputs.prs_created }}
     steps:
-      - uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5
+      - uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
         id: release
         with:
           token: ${{ secrets.SYNCED_GITHUB_TOKEN_REPO }}
