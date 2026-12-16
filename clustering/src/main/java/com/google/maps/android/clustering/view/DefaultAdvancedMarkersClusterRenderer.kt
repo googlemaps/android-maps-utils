@@ -192,11 +192,15 @@ public open class DefaultAdvancedMarkersClusterRenderer<T : ClusterItem> @JvmOve
 
     private val mViewModifier = ViewModifier()
 
+    private var mIsAdded: Boolean = false
+
     private var mClickListener: ClusterManager.OnClusterClickListener<T>? = null
     private var mInfoWindowClickListener: ClusterManager.OnClusterInfoWindowClickListener<T>? = null
+    private var mInfoWindowCloseListener: ClusterManager.OnClusterInfoWindowCloseListener<T>? = null
     private var mInfoWindowLongClickListener: ClusterManager.OnClusterInfoWindowLongClickListener<T>? = null
     private var mItemClickListener: ClusterManager.OnClusterItemClickListener<T>? = null
     private var mItemInfoWindowClickListener: ClusterManager.OnClusterItemInfoWindowClickListener<T>? = null
+    private var mItemInfoWindowCloseListener: ClusterManager.OnClusterItemInfoWindowCloseListener<T>? = null
     private var mItemInfoWindowLongClickListener: ClusterManager.OnClusterItemInfoWindowLongClickListener<T>? = null
 
     init {
@@ -207,12 +211,18 @@ public open class DefaultAdvancedMarkersClusterRenderer<T : ClusterItem> @JvmOve
     }
 
     override fun onAdd() {
+        mIsAdded = true
+
         mClusterManager.markerCollection.setOnMarkerClickListener { marker ->
             mMarkerCache[marker]?.let { mItemClickListener?.onClusterItemClick(it) } ?: false
         }
 
         mClusterManager.markerCollection.setOnInfoWindowClickListener { marker ->
             mMarkerCache[marker]?.let { mItemInfoWindowClickListener?.onClusterItemInfoWindowClick(it) }
+        }
+
+        if (mItemInfoWindowCloseListener != null) {
+            registerItemInfoWindowCloseListener()
         }
 
         mClusterManager.markerCollection.setOnInfoWindowLongClickListener { marker ->
@@ -227,18 +237,37 @@ public open class DefaultAdvancedMarkersClusterRenderer<T : ClusterItem> @JvmOve
             mClusterMarkerCache[marker]?.let { mInfoWindowClickListener?.onClusterInfoWindowClick(it) }
         }
 
+        if (mInfoWindowCloseListener != null) {
+            registerClusterInfoWindowCloseListener()
+        }
+
         mClusterManager.clusterMarkerCollection.setOnInfoWindowLongClickListener { marker ->
             mClusterMarkerCache[marker]?.let { mInfoWindowLongClickListener?.onClusterInfoWindowLongClick(it) }
         }
     }
 
     override fun onRemove() {
+        mIsAdded = false
         mClusterManager.markerCollection.setOnMarkerClickListener(null)
         mClusterManager.markerCollection.setOnInfoWindowClickListener(null)
+        mClusterManager.markerCollection.setOnInfoWindowCloseListener(null)
         mClusterManager.markerCollection.setOnInfoWindowLongClickListener(null)
         mClusterManager.clusterMarkerCollection.setOnMarkerClickListener(null)
         mClusterManager.clusterMarkerCollection.setOnInfoWindowClickListener(null)
+        mClusterManager.clusterMarkerCollection.setOnInfoWindowCloseListener(null)
         mClusterManager.clusterMarkerCollection.setOnInfoWindowLongClickListener(null)
+    }
+
+    private fun registerItemInfoWindowCloseListener() {
+        mClusterManager.markerCollection.setOnInfoWindowCloseListener { marker ->
+            mMarkerCache[marker]?.let { mItemInfoWindowCloseListener?.onClusterItemInfoWindowClose(it) }
+        }
+    }
+
+    private fun registerClusterInfoWindowCloseListener() {
+        mClusterManager.clusterMarkerCollection.setOnInfoWindowCloseListener { marker ->
+            mClusterMarkerCache[marker]?.let { mInfoWindowCloseListener?.onClusterInfoWindowClose(it) }
+        }
     }
 
     private fun makeClusterBackground(): LayerDrawable {
@@ -606,6 +635,17 @@ public open class DefaultAdvancedMarkersClusterRenderer<T : ClusterItem> @JvmOve
         mInfoWindowClickListener = listener
     }
 
+    override fun setOnClusterInfoWindowCloseListener(listener: ClusterManager.OnClusterInfoWindowCloseListener<T>?) {
+        mInfoWindowCloseListener = listener
+        if (mIsAdded) {
+            if (listener != null) {
+                registerClusterInfoWindowCloseListener()
+            } else {
+                mClusterManager.clusterMarkerCollection.setOnInfoWindowCloseListener(null)
+            }
+        }
+    }
+
     override fun setOnClusterInfoWindowLongClickListener(
         listener: ClusterManager.OnClusterInfoWindowLongClickListener<T>?,
     ) {
@@ -620,6 +660,19 @@ public open class DefaultAdvancedMarkersClusterRenderer<T : ClusterItem> @JvmOve
         listener: ClusterManager.OnClusterItemInfoWindowClickListener<T>?,
     ) {
         mItemInfoWindowClickListener = listener
+    }
+
+    override fun setOnClusterItemInfoWindowCloseListener(
+        listener: ClusterManager.OnClusterItemInfoWindowCloseListener<T>?,
+    ) {
+        mItemInfoWindowCloseListener = listener
+        if (mIsAdded) {
+            if (listener != null) {
+                registerItemInfoWindowCloseListener()
+            } else {
+                mClusterManager.markerCollection.setOnInfoWindowCloseListener(null)
+            }
+        }
     }
 
     override fun setOnClusterItemInfoWindowLongClickListener(

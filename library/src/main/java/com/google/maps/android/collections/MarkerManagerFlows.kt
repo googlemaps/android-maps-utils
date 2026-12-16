@@ -71,6 +71,25 @@ public fun MarkerManager.Collection.infoWindowClickEvents(): Flow<Marker> = call
 }
 
 /**
+ * Returns a flow that emits when a marker's info window in this collection is closed. Using this
+ * to observe info window closes will override an existing listener (if any) to
+ * [MarkerManager.Collection.setOnInfoWindowCloseListener].
+ *
+ * **Warning**: This is a cold flow wrapping a single-listener SDK callback. Concurrently subscribing
+ * multiple collectors will result in listener hijacking, and cancelling any observer will unregister
+ * the active listener completely. Always share this flow (e.g. using [kotlinx.coroutines.flow.shareIn])
+ * for multi-observer configurations.
+ */
+public fun MarkerManager.Collection.infoWindowCloseEvents(): Flow<Marker> = callbackFlow {
+    setOnInfoWindowCloseListener {
+        trySend(it)
+    }
+    awaitClose {
+        setOnInfoWindowCloseListener(null)
+    }
+}
+
+/**
  * Returns a flow that emits when a marker's info window in this collection is long clicked. Using this to observe info window
  * long clicks will override an existing listener (if any) to [MarkerManager.Collection.setOnInfoWindowLongClickListener].
  *

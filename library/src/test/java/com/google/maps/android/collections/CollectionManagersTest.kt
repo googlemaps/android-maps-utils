@@ -90,6 +90,9 @@ public class CollectionManagersTest {
     private lateinit var infoWindowClickListener: ArgumentCaptor<GoogleMap.OnInfoWindowClickListener>
 
     @Captor
+    private lateinit var infoWindowCloseListener: ArgumentCaptor<GoogleMap.OnInfoWindowCloseListener>
+
+    @Captor
     private lateinit var infoWindowLongClickListener: ArgumentCaptor<GoogleMap.OnInfoWindowLongClickListener>
 
     @Captor
@@ -186,6 +189,17 @@ public class CollectionManagersTest {
         advanceUntilIdle()
         verify(markerCollection).setOnInfoWindowClickListener(infoWindowClickListener.capture())
         infoWindowClickListener.value.onInfoWindowClick(marker)
+        assertThat(deferred.await()).isEqualTo(marker)
+    }
+
+    @Test
+    public fun testMarkerCollectionInfoWindowCloseEvents(): Unit = runTest {
+        val deferred = async {
+            markerCollection.infoWindowCloseEvents().first()
+        }
+        advanceUntilIdle()
+        verify(markerCollection).setOnInfoWindowCloseListener(infoWindowCloseListener.capture())
+        infoWindowCloseListener.value.onInfoWindowClose(marker)
         assertThat(deferred.await()).isEqualTo(marker)
     }
 
