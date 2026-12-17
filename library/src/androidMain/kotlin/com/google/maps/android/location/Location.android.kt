@@ -21,6 +21,7 @@ import android.location.LocationManager
 import android.os.Looper
 import androidx.annotation.RequiresPermission
 import com.google.maps.android.model.ExperimentalMapsMultiplatformApi
+import android.location.Location as AndroidLocation
 
 /**
  * On Android, [Location] is a direct `typealias` for [android.location.Location].
@@ -28,7 +29,7 @@ import com.google.maps.android.model.ExperimentalMapsMultiplatformApi
  * This preserves binary and source compatibility with existing Android callers of
  * [coarseLocationEvents], [fineLocationEvents], and [fusedLocationEvents].
  */
-public actual typealias Location = android.location.Location
+public actual typealias Location = AndroidLocation
 
 /**
  * Binds to [android.location.Location.getLatitude]. Inside the getter body, Java member/bean

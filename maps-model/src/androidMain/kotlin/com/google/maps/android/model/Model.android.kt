@@ -15,7 +15,10 @@
  */
 package com.google.maps.android.model
 
-public actual typealias LatLng = com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.CameraPosition as GmsCameraPosition
+import com.google.android.gms.maps.model.LatLng as GmsLatLng
+
+public actual typealias LatLng = GmsLatLng
 
 // These getters bind to the Java fields of the Play Services classes (member resolution
 // wins over the extension inside the getter body, so this is not self-recursive).
@@ -25,7 +28,7 @@ public actual val LatLng.latitude: Double get() = this.latitude
 @ExperimentalMapsMultiplatformApi
 public actual val LatLng.longitude: Double get() = this.longitude
 
-public actual typealias CameraPosition = com.google.android.gms.maps.model.CameraPosition
+public actual typealias CameraPosition = GmsCameraPosition
 
 @ExperimentalMapsMultiplatformApi
 public actual val CameraPosition.target: LatLng get() = this.target

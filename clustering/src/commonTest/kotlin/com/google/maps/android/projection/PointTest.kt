@@ -19,6 +19,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
+import com.google.maps.android.geometry.Point as GeometryPoint
 
 class PointTest {
     @Test
@@ -32,6 +33,6 @@ class PointTest {
     @Test
     fun testPointIsInstanceOfGeometryPoint() {
         val point: Any = Point(1.0, 2.0)
-        assertIs<com.google.maps.android.geometry.Point>(point)
+        assertIs<GeometryPoint>(point)
     }
 }
