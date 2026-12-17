@@ -1091,6 +1091,45 @@ public open class DefaultClusterRenderer<T : ClusterItem> @JvmOverloads public c
     }
 
     /**
+     * Returns the content description for the marker that represents [cluster], or `null` to
+     * leave it unset. Accessibility services such as TalkBack read the content description when
+     * the marker gets accessibility focus; without one, they fall back to the marker title, which
+     * cluster markers do not have by default.
+     *
+     * The value is applied to the marker options after [onBeforeClusterRendered], so it also
+     * works for subclasses that override that method without calling the super implementation.
+     * A `null` value leaves any content description set in [onBeforeClusterRendered] in place.
+     *
+     * The Maps SDK cannot change the content description of an existing marker, so the value is
+     * read only when a new marker is created for a cluster, not in [onClusterUpdated].
+     *
+     * The default implementation returns `null`, so existing renderers behave as before.
+     *
+     * @param cluster the cluster that is about to be rendered as a single marker
+     * @return the content description for the cluster marker, or `null` to leave it unset
+     */
+    protected open fun getClusterContentDescription(cluster: Cluster<T>): String? = null
+
+    /**
+     * Returns the content description for the marker that represents [item], or `null` to leave
+     * it unset. Accessibility services such as TalkBack read the content description when the
+     * marker gets accessibility focus; without one, they fall back to the marker title.
+     *
+     * The value is applied to the marker options after [onBeforeClusterItemRendered], so it also
+     * works for subclasses that override that method without calling the super implementation.
+     * A `null` value leaves any content description set in [onBeforeClusterItemRendered] in place.
+     *
+     * The Maps SDK cannot change the content description of an existing marker, so the value is
+     * read only when a new marker is created for an item, not in [onClusterItemUpdated].
+     *
+     * The default implementation returns `null`, so existing renderers behave as before.
+     *
+     * @param item the cluster item that is about to be rendered as its own marker
+     * @return the content description for the item marker, or `null` to leave it unset
+     */
+    protected open fun getClusterItemContentDescription(item: T): String? = null
+
+    /**
      * Called after the marker for a Cluster has been added to the map.
      *
      * @param cluster the cluster that was just added to the map
@@ -1186,6 +1225,7 @@ public open class DefaultClusterRenderer<T : ClusterItem> @JvmOverloads public c
                             }
                         }
                         onBeforeClusterItemRendered(item, markerOptions)
+                        getClusterItemContentDescription(item)?.let { markerOptions.contentDescription(it) }
                         marker = mClusterManager.markerCollection.addMarker(markerOptions)
                         markerWithPosition = MarkerWithPosition(marker)
                         mMarkerCache.put(item, marker)
@@ -1207,6 +1247,7 @@ public open class DefaultClusterRenderer<T : ClusterItem> @JvmOverloads public c
             if (marker == null) {
                 val markerOptions = MarkerOptions().position(animateFrom ?: cluster.position)
                 onBeforeClusterRendered(cluster, markerOptions)
+                getClusterContentDescription(cluster)?.let { markerOptions.contentDescription(it) }
                 marker = mClusterManager.clusterMarkerCollection.addMarker(markerOptions)
                 mClusterMarkerCache.put(cluster, marker)
                 markerWithPosition = MarkerWithPosition(marker)
