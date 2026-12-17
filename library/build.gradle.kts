@@ -56,7 +56,7 @@ val generateArtifactIdFile = tasks.register<GenerateArtifactIdTask>("generateArt
 }
 
 kotlin {
-    androidLibrary {
+    android {
         namespace = "com.google.maps.android"
         compileSdk {
             version = release(libs.versions.compileSdk.get().toInt()) {

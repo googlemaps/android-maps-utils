@@ -19,7 +19,7 @@ plugins {
 }
 
 kotlin {
-    androidLibrary {
+    android {
         namespace = "com.google.maps.android.clustering"
         compileSdk {
             version = release(libs.versions.compileSdk.get().toInt()) {

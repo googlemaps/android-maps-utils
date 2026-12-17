@@ -18,7 +18,7 @@ plugins {
 }
 
 kotlin {
-    androidLibrary {
+    android {
         namespace = "com.google.maps.android.model"
         compileSdk {
             version = release(libs.versions.compileSdk.get().toInt()) {

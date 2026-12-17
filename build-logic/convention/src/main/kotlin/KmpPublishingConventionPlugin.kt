@@ -38,7 +38,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
  *
  * Mirrors [PublishingConventionPlugin] for the Android-only modules: explicit API mode, Kover,
  * Dokka and Maven Central publishing under the same artifactIds and POM. Each module still
- * configures its own `androidLibrary { }` target (namespace, SDK levels) and source sets.
+ * configures its own `android { }` target (namespace, SDK levels) and source sets.
  *
  * The binary compatibility validator only checks the iOS klib ABI of these modules
  * (`api/<module>.klib.api`). The Android API is checked here against the same
