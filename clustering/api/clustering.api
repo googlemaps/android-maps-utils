@@ -11,7 +11,7 @@ public abstract interface class com/google/maps/android/clustering/ClusterItem {
 	public abstract fun getZIndex ()Ljava/lang/Float;
 }
 
-public class com/google/maps/android/clustering/ClusterManager : com/google/android/gms/maps/GoogleMap$OnCameraIdleListener, com/google/android/gms/maps/GoogleMap$OnInfoWindowClickListener, com/google/android/gms/maps/GoogleMap$OnMarkerClickListener {
+public class com/google/maps/android/clustering/ClusterManager : com/google/android/gms/maps/GoogleMap$OnCameraIdleListener, com/google/android/gms/maps/GoogleMap$OnInfoWindowClickListener, com/google/android/gms/maps/GoogleMap$OnInfoWindowCloseListener, com/google/android/gms/maps/GoogleMap$OnMarkerClickListener {
 	public fun <init> (Landroid/content/Context;Lcom/google/android/gms/maps/GoogleMap;)V
 	public fun <init> (Landroid/content/Context;Lcom/google/android/gms/maps/GoogleMap;Lcom/google/maps/android/collections/MarkerManager;)V
 	public synthetic fun <init> (Landroid/content/Context;Lcom/google/android/gms/maps/GoogleMap;Lcom/google/maps/android/collections/MarkerManager;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -31,6 +31,7 @@ public class com/google/maps/android/clustering/ClusterManager : com/google/andr
 	public fun getRenderer ()Lcom/google/maps/android/clustering/view/ClusterRenderer;
 	public fun onCameraIdle ()V
 	public fun onInfoWindowClick (Lcom/google/android/gms/maps/model/Marker;)V
+	public fun onInfoWindowClose (Lcom/google/android/gms/maps/model/Marker;)V
 	public fun onMarkerClick (Lcom/google/android/gms/maps/model/Marker;)Z
 	public fun removeItem (Lcom/google/maps/android/clustering/ClusterItem;)Z
 	public fun removeItems (Ljava/util/Collection;)Z
@@ -39,9 +40,11 @@ public class com/google/maps/android/clustering/ClusterManager : com/google/andr
 	public fun setAnimation (Z)V
 	public fun setOnClusterClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterClickListener;)V
 	public fun setOnClusterInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowClickListener;)V
+	public fun setOnClusterInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowCloseListener;)V
 	public fun setOnClusterInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowLongClickListener;)V
 	public fun setOnClusterItemClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemClickListener;)V
 	public fun setOnClusterItemInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowClickListener;)V
+	public fun setOnClusterItemInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowCloseListener;)V
 	public fun setOnClusterItemInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowLongClickListener;)V
 	public fun setOnClusteringProgressListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusteringProgressListener;)V
 	public fun setRenderer (Lcom/google/maps/android/clustering/view/ClusterRenderer;)V
@@ -56,6 +59,10 @@ public abstract interface class com/google/maps/android/clustering/ClusterManage
 	public abstract fun onClusterInfoWindowClick (Lcom/google/maps/android/clustering/Cluster;)V
 }
 
+public abstract interface class com/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowCloseListener {
+	public abstract fun onClusterInfoWindowClose (Lcom/google/maps/android/clustering/Cluster;)V
+}
+
 public abstract interface class com/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowLongClickListener {
 	public abstract fun onClusterInfoWindowLongClick (Lcom/google/maps/android/clustering/Cluster;)V
 }
@@ -66,6 +73,10 @@ public abstract interface class com/google/maps/android/clustering/ClusterManage
 
 public abstract interface class com/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowClickListener {
 	public abstract fun onClusterItemInfoWindowClick (Lcom/google/maps/android/clustering/ClusterItem;)V
+}
+
+public abstract interface class com/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowCloseListener {
+	public abstract fun onClusterItemInfoWindowClose (Lcom/google/maps/android/clustering/ClusterItem;)V
 }
 
 public abstract interface class com/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowLongClickListener {
@@ -79,9 +90,11 @@ public abstract interface class com/google/maps/android/clustering/ClusterManage
 public final class com/google/maps/android/clustering/ClusterManagerFlowsKt {
 	public static final fun clusterClickEvents (Lcom/google/maps/android/clustering/ClusterManager;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun clusterInfoWindowClickEvents (Lcom/google/maps/android/clustering/ClusterManager;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun clusterInfoWindowCloseEvents (Lcom/google/maps/android/clustering/ClusterManager;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun clusterInfoWindowLongClickEvents (Lcom/google/maps/android/clustering/ClusterManager;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun clusterItemClickEvents (Lcom/google/maps/android/clustering/ClusterManager;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun clusterItemInfoWindowClickEvents (Lcom/google/maps/android/clustering/ClusterManager;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun clusterItemInfoWindowCloseEvents (Lcom/google/maps/android/clustering/ClusterManager;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun clusterItemInfoWindowLongClickEvents (Lcom/google/maps/android/clustering/ClusterManager;)Lkotlinx/coroutines/flow/Flow;
 }
 
@@ -302,10 +315,17 @@ public abstract interface class com/google/maps/android/clustering/view/ClusterR
 	public abstract fun setAnimationDuration (J)V
 	public abstract fun setOnClusterClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterClickListener;)V
 	public abstract fun setOnClusterInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowClickListener;)V
+	public fun setOnClusterInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowCloseListener;)V
 	public abstract fun setOnClusterInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowLongClickListener;)V
 	public abstract fun setOnClusterItemClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemClickListener;)V
 	public abstract fun setOnClusterItemInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowClickListener;)V
+	public fun setOnClusterItemInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowCloseListener;)V
 	public abstract fun setOnClusterItemInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowLongClickListener;)V
+}
+
+public final class com/google/maps/android/clustering/view/ClusterRenderer$DefaultImpls {
+	public static fun setOnClusterInfoWindowCloseListener (Lcom/google/maps/android/clustering/view/ClusterRenderer;Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowCloseListener;)V
+	public static fun setOnClusterItemInfoWindowCloseListener (Lcom/google/maps/android/clustering/view/ClusterRenderer;Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowCloseListener;)V
 }
 
 public class com/google/maps/android/clustering/view/ClusterRendererMultipleItems : com/google/maps/android/clustering/view/ClusterRenderer {
@@ -349,9 +369,11 @@ public class com/google/maps/android/clustering/view/ClusterRendererMultipleItem
 	public fun setMinClusterSize (I)V
 	public fun setOnClusterClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterClickListener;)V
 	public fun setOnClusterInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowClickListener;)V
+	public fun setOnClusterInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowCloseListener;)V
 	public fun setOnClusterInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowLongClickListener;)V
 	public fun setOnClusterItemClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemClickListener;)V
 	public fun setOnClusterItemInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowClickListener;)V
+	public fun setOnClusterItemInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowCloseListener;)V
 	public fun setOnClusterItemInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowLongClickListener;)V
 	public fun setShowExactCount (Z)V
 	public fun setUseCompactNumberFormatting (Z)V
@@ -417,9 +439,11 @@ public class com/google/maps/android/clustering/view/DefaultAdvancedMarkersClust
 	public fun setMinClusterSize (I)V
 	public fun setOnClusterClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterClickListener;)V
 	public fun setOnClusterInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowClickListener;)V
+	public fun setOnClusterInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowCloseListener;)V
 	public fun setOnClusterInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowLongClickListener;)V
 	public fun setOnClusterItemClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemClickListener;)V
 	public fun setOnClusterItemInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowClickListener;)V
+	public fun setOnClusterItemInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowCloseListener;)V
 	public fun setOnClusterItemInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowLongClickListener;)V
 	public fun setShowExactCount (Z)V
 	public fun setUseCompactNumberFormatting (Z)V
@@ -471,9 +495,11 @@ public class com/google/maps/android/clustering/view/DefaultClusterRenderer : co
 	public fun setMinClusterSize (I)V
 	public fun setOnClusterClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterClickListener;)V
 	public fun setOnClusterInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowClickListener;)V
+	public fun setOnClusterInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowCloseListener;)V
 	public fun setOnClusterInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterInfoWindowLongClickListener;)V
 	public fun setOnClusterItemClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemClickListener;)V
 	public fun setOnClusterItemInfoWindowClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowClickListener;)V
+	public fun setOnClusterItemInfoWindowCloseListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowCloseListener;)V
 	public fun setOnClusterItemInfoWindowLongClickListener (Lcom/google/maps/android/clustering/ClusterManager$OnClusterItemInfoWindowLongClickListener;)V
 	public fun setShowExactCount (Z)V
 	public fun setUseCompactNumberFormatting (Z)V

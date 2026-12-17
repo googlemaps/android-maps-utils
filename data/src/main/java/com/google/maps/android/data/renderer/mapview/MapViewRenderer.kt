@@ -96,6 +96,29 @@ internal constructor(
      */
     public var useAdvancedMarkers: Boolean = false
 
+    /**
+     * Multiplier applied to [LineStyle.width] and [PolygonStyle.strokeWidth] when building
+     * [PolylineOptions] and [PolygonOptions].
+     *
+     * By default (`1f`), style widths are forwarded to the Maps SDK as raw physical pixels
+     * (matching OGC KML 2.2 §12.8). Set this to `resources.displayMetrics.density` (or
+     * `LocalDensity.current.density` in Compose) to interpret stroke widths as
+     * density-independent pixels (dp) on high-DPI displays for visual parity with iOS points.
+     *
+     * Changing this property only affects features added afterwards; polylines and polygons
+     * already on the map retain their previous stroke widths unless their layer or feature is
+     * re-added (for example via [addLayer] or [render]).
+     *
+     * Must be a finite positive value (`> 0f`).
+     */
+    public var strokeWidthScale: Float = 1f
+        set(value) {
+            require(value.isFinite() && value > 0f) {
+                "strokeWidthScale must be a finite positive value, but was $value"
+            }
+            field = value
+        }
+
     // Cache for local images (e.g. from KMZ files)
     private val localImages = mutableMapOf<String, android.graphics.Bitmap>()
 
@@ -410,7 +433,7 @@ internal constructor(
         polylineOptions.clickable(style?.clickable ?: true)
         style?.let {
             polylineOptions.color(it.color)
-            polylineOptions.width(it.width)
+            polylineOptions.width(it.width * strokeWidthScale)
             polylineOptions.geodesic(it.geodesic)
             polylineOptions.zIndex(it.zIndex)
             polylineOptions.visible(it.visible)
@@ -436,7 +459,7 @@ internal constructor(
         style?.let {
             polygonOptions.fillColor(it.fillColor)
             polygonOptions.strokeColor(it.strokeColor)
-            polygonOptions.strokeWidth(it.strokeWidth)
+            polygonOptions.strokeWidth(it.strokeWidth * strokeWidthScale)
             polygonOptions.geodesic(it.geodesic)
             polygonOptions.zIndex(it.zIndex)
             polygonOptions.visible(it.visible)

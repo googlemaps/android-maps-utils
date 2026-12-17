@@ -77,10 +77,18 @@ dependencies {
 If your project integrates the [Google Navigation SDK for Android](https://developers.google.com/maps/documentation/navigation/android-sdk), you must exclude the transitive `play-services-maps` dependency to prevent duplicate class conflicts:
 
 ```kotlin
-configurations.all {
-    if (name.contains("navigation", ignoreCase = true)) {
+dependencies {
+    implementation("com.google.maps.android:android-maps-utils:8.0.0") { // x-release-please-version
         exclude(group = "com.google.android.gms", module = "play-services-maps")
     }
+}
+```
+
+Or, if multiple dependencies in your module pull in `play-services-maps` (or you import individual submodules):
+
+```kotlin
+configurations.configureEach {
+    exclude(group = "com.google.android.gms", module = "play-services-maps")
 }
 ```
 

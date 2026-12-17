@@ -2006,10 +2006,12 @@ public final class com/google/maps/android/data/renderer/mapview/MapViewRenderer
 	public final fun cacheImageData (Ljava/lang/String;Landroid/graphics/Bitmap;)V
 	public fun clear ()V
 	public final fun getFeatureForMapObject (Ljava/lang/Object;)Lcom/google/maps/android/data/renderer/model/Feature;
+	public final fun getStrokeWidthScale ()F
 	public final fun getUseAdvancedMarkers ()Z
 	public fun removeFeature (Lcom/google/maps/android/data/renderer/model/Feature;)V
 	public fun removeLayer (Lcom/google/maps/android/data/renderer/model/DataLayer;)V
 	public fun render (Lcom/google/maps/android/data/renderer/model/DataScene;)V
+	public final fun setStrokeWidthScale (F)V
 	public final fun setUseAdvancedMarkers (Z)V
 }
 

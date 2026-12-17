@@ -114,6 +114,9 @@ class MarkerManagerTest {
         var infoClicked = false
         collection.setOnInfoWindowClickListener { infoClicked = true }
 
+        var infoClosed = false
+        collection.setOnInfoWindowCloseListener { infoClosed = true }
+
         var infoLongClicked = false
         collection.setOnInfoWindowLongClickListener { infoLongClicked = true }
 
@@ -144,6 +147,9 @@ class MarkerManagerTest {
         markerManager.onInfoWindowClick(marker)
         assertThat(infoClicked).isTrue()
 
+        markerManager.onInfoWindowClose(marker)
+        assertThat(infoClosed).isTrue()
+
         markerManager.onInfoWindowLongClick(marker)
         assertThat(infoLongClicked).isTrue()
 
@@ -158,5 +164,53 @@ class MarkerManagerTest {
 
         assertThat(markerManager.getInfoWindow(marker)).isEqualTo(mockView)
         assertThat(markerManager.getInfoContents(marker)).isNull()
+    }
+
+    @Test
+    fun testInfoWindowCloseListener_isRegisteredLazily() {
+        // Creating MarkerManager and collections must not overwrite GoogleMap's close listener.
+        val collection1 = markerManager.newCollection()
+        val collection2 = markerManager.newCollection()
+        verify(exactly = 0) { map.setOnInfoWindowCloseListener(any()) }
+
+        // Setting a null close listener must still not register MarkerManager on the map.
+        collection1.setOnInfoWindowCloseListener(null)
+        verify(exactly = 0) { map.setOnInfoWindowCloseListener(any()) }
+
+        // Setting a non-null close listener lazily registers MarkerManager exactly once.
+        collection1.setOnInfoWindowCloseListener {}
+        verify(exactly = 1) { map.setOnInfoWindowCloseListener(markerManager) }
+
+        // Setting another close listener on a second collection does not re-register.
+        collection2.setOnInfoWindowCloseListener {}
+        verify(exactly = 1) { map.setOnInfoWindowCloseListener(markerManager) }
+    }
+
+    @Test
+    fun testInfoWindowCloseListener_delegatesOnlyToOwningCollection() {
+        val marker1 = mockk<Marker>(relaxed = true)
+        val marker2 = mockk<Marker>(relaxed = true)
+        every { map.addMarker(any<MarkerOptions>()) } returnsMany listOf(marker1, marker2)
+
+        val collection1 = markerManager.newCollection()
+        val collection2 = markerManager.newCollection()
+        collection1.addMarker(MarkerOptions())
+        collection2.addMarker(MarkerOptions())
+
+        val closed1 = mutableListOf<Marker>()
+        val closed2 = mutableListOf<Marker>()
+        collection1.setOnInfoWindowCloseListener { closed1.add(it) }
+        collection2.setOnInfoWindowCloseListener { closed2.add(it) }
+
+        markerManager.onInfoWindowClose(marker1)
+        assertThat(closed1).containsExactly(marker1)
+        assertThat(closed2).isEmpty()
+
+        collection1.setOnInfoWindowCloseListener(null)
+        markerManager.onInfoWindowClose(marker1)
+        assertThat(closed1).containsExactly(marker1)
+
+        markerManager.onInfoWindowClose(marker2)
+        assertThat(closed2).containsExactly(marker2)
     }
 }
