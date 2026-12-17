@@ -31,6 +31,7 @@ import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 /**
  * Convention for the Kotlin Multiplatform library modules (Android plus iOS).
@@ -61,6 +62,15 @@ class KmpPublishingConventionPlugin : Plugin<Project> {
                 iosArm64()
                 iosSimulatorArm64()
                 iosX64()
+                // Consumers on an older Kotlin compiler (for example the one bundled with AGP) can
+                // only read metadata one version ahead of their own, so pin what we publish to
+                // Kotlin 2.2, like PublishingConventionPlugin does for the Android-only modules.
+                // The top-level compilerOptions apply to every target and compilation.
+                coreLibrariesVersion = "2.2.10"
+                compilerOptions {
+                    languageVersion.set(KotlinVersion.KOTLIN_2_2)
+                    apiVersion.set(KotlinVersion.KOTLIN_2_2)
+                }
                 // Build with the Java 17 toolchain but publish JVM 11 bytecode on Android, like the
                 // Android-only modules (see AGENTS.md). Consumers targeting JVM 11 cannot inline Kotlin
                 // inline functions compiled for a higher target.
