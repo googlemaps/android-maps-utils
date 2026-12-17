@@ -58,7 +58,6 @@ class KmpPublishingConventionPlugin : Plugin<Project> {
 
             configure<KotlinMultiplatformExtension> {
                 explicitApi()
-                jvmToolchain(17)
                 iosArm64()
                 iosSimulatorArm64()
                 iosX64()
@@ -71,9 +70,9 @@ class KmpPublishingConventionPlugin : Plugin<Project> {
                     languageVersion.set(KotlinVersion.KOTLIN_2_2)
                     apiVersion.set(KotlinVersion.KOTLIN_2_2)
                 }
-                // Build with the Java 17 toolchain but publish JVM 11 bytecode on Android, like the
-                // Android-only modules (see AGENTS.md). Consumers targeting JVM 11 cannot inline Kotlin
-                // inline functions compiled for a higher target.
+                // Publish JVM 11 bytecode on Android, like the Android-only modules (see AGENTS.md).
+                // Consumers targeting JVM 11 cannot inline Kotlin inline functions compiled for a
+                // higher target.
                 targets.withType(KotlinMultiplatformAndroidLibraryTarget::class.java).configureEach {
                     compilerOptions {
                         jvmTarget.set(JvmTarget.JVM_11)
