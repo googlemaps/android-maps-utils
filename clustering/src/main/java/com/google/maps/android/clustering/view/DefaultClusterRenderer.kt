@@ -1100,8 +1100,12 @@ public open class DefaultClusterRenderer<T : ClusterItem> @JvmOverloads public c
      * works for subclasses that override that method without calling the super implementation.
      * A `null` value leaves any content description set in [onBeforeClusterRendered] in place.
      *
-     * The Maps SDK cannot change the content description of an existing marker, so the value is
-     * read only when a new marker is created for a cluster, not in [onClusterUpdated].
+     * The value is applied only when a new marker is created. The Maps SDK cannot change the
+     * content description of an existing marker, so this method is not called when a cached
+     * marker is reused for an equal cluster; only [onClusterUpdated] runs then. The clusters
+     * built by the algorithms in this library are not equal once their size changes, so a cluster
+     * that gains or loses items gets a new marker and this method is called again: a description
+     * based on [Cluster.size] stays accurate.
      *
      * The default implementation returns `null`, so existing renderers behave as before.
      *
@@ -1119,8 +1123,14 @@ public open class DefaultClusterRenderer<T : ClusterItem> @JvmOverloads public c
      * works for subclasses that override that method without calling the super implementation.
      * A `null` value leaves any content description set in [onBeforeClusterItemRendered] in place.
      *
-     * The Maps SDK cannot change the content description of an existing marker, so the value is
-     * read only when a new marker is created for an item, not in [onClusterItemUpdated].
+     * The value is applied only when a new marker is created, and the Maps SDK cannot change the
+     * content description of an existing marker. While an item keeps its marker, this method is
+     * not called again and the marker keeps its first description. For example, after
+     * [ClusterManager.updateItem] with an item equal to the old one, the next render reuses the
+     * cached marker and refreshes only what [onClusterItemUpdated] updates (by default, the title
+     * and snippet). For text that changes while the item is on the map, return `null` here
+     * and put the text in the marker title, which accessibility services read when no content
+     * description is set.
      *
      * The default implementation returns `null`, so existing renderers behave as before.
      *
