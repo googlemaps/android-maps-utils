@@ -114,8 +114,8 @@ To use the utilities from common code, add them to `commonMain`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.google.maps.android:android-maps-utils-core:7.0.0") // x-release-please-version
-            implementation("com.google.maps.android:android-maps-utils-clustering:7.0.0") // x-release-please-version
+            implementation("com.google.maps.android:android-maps-utils-core:8.0.0") // x-release-please-version
+            implementation("com.google.maps.android:android-maps-utils-clustering:8.0.0") // x-release-please-version
         }
         all {
             languageSettings.optIn("com.google.maps.android.model.ExperimentalMapsMultiplatformApi")
