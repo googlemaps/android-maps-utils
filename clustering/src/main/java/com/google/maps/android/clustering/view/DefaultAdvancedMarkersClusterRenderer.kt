@@ -1077,6 +1077,55 @@ public open class DefaultAdvancedMarkersClusterRenderer<T : ClusterItem> @JvmOve
     }
 
     /**
+     * Returns the content description for the marker that represents [cluster], or `null` to
+     * leave it unset. Accessibility services such as TalkBack read the content description when
+     * the marker gets accessibility focus; without one, they fall back to the marker title, which
+     * cluster markers do not have by default.
+     *
+     * The value is applied to the marker options after [onBeforeClusterRendered], so it also
+     * works for subclasses that override that method without calling the super implementation.
+     * A `null` value leaves any content description set in [onBeforeClusterRendered] in place.
+     *
+     * The value is applied only when a new marker is created. The Maps SDK cannot change the
+     * content description of an existing marker, so this method is not called when a cached
+     * marker is reused for an equal cluster; only [onClusterUpdated] runs then. The clusters
+     * built by the algorithms in this library are not equal once their size changes, so a cluster
+     * that gains or loses items gets a new marker and this method is called again: a description
+     * based on [Cluster.size] stays accurate.
+     *
+     * The default implementation returns `null`, so existing renderers behave as before.
+     *
+     * @param cluster the cluster that is about to be rendered as a single marker
+     * @return the content description for the cluster marker, or `null` to leave it unset
+     */
+    protected open fun getClusterContentDescription(cluster: Cluster<T>): String? = null
+
+    /**
+     * Returns the content description for the marker that represents [item], or `null` to leave
+     * it unset. Accessibility services such as TalkBack read the content description when the
+     * marker gets accessibility focus; without one, they fall back to the marker title.
+     *
+     * The value is applied to the marker options after [onBeforeClusterItemRendered], so it also
+     * works for subclasses that override that method without calling the super implementation.
+     * A `null` value leaves any content description set in [onBeforeClusterItemRendered] in place.
+     *
+     * The value is applied only when a new marker is created, and the Maps SDK cannot change the
+     * content description of an existing marker. While an item keeps its marker, this method is
+     * not called again and the marker keeps its first description. For example, after
+     * [ClusterManager.updateItem] with an item equal to the old one, the next render reuses the
+     * cached marker and refreshes only what [onClusterItemUpdated] updates (by default, the title
+     * and snippet). For text that changes while the item is on the map, return `null` here
+     * and put the text in the marker title, which accessibility services read when no content
+     * description is set.
+     *
+     * The default implementation returns `null`, so existing renderers behave as before.
+     *
+     * @param item the cluster item that is about to be rendered as its own marker
+     * @return the content description for the item marker, or `null` to leave it unset
+     */
+    protected open fun getClusterItemContentDescription(item: T): String? = null
+
+    /**
      * Called after the marker for a Cluster has been added to the map.
      *
      * @param cluster the cluster that was just added to the map
@@ -1172,6 +1221,7 @@ public open class DefaultAdvancedMarkersClusterRenderer<T : ClusterItem> @JvmOve
                             }
                         }
                         onBeforeClusterItemRendered(item, advancedMarkerOptions)
+                        getClusterItemContentDescription(item)?.let { advancedMarkerOptions.contentDescription(it) }
                         val newMarker = mClusterManager.markerCollection.addMarker(
                             advancedMarkerOptions,
                         ) as AdvancedMarker
@@ -1196,6 +1246,7 @@ public open class DefaultAdvancedMarkersClusterRenderer<T : ClusterItem> @JvmOve
             if (marker == null) {
                 val advancedMarkerOptions = AdvancedMarkerOptions().position(animateFrom ?: cluster.position)
                 onBeforeClusterRendered(cluster, advancedMarkerOptions)
+                getClusterContentDescription(cluster)?.let { advancedMarkerOptions.contentDescription(it) }
                 val newMarker = mClusterManager.clusterMarkerCollection.addMarker(
                     advancedMarkerOptions,
                 ) as AdvancedMarker
