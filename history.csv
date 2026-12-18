@@ -443,3 +443,9 @@ timestamp,commit,pr,subject,suite,module,lines_covered,lines_total,line_pct,bran
 2026-12-16T19:46:08Z,20b084e,1541,feat: add support for OnInfoWindowCloseListener on MarkerManager and ClusterManager,unit,library,1373,1529,89.8,423,516,81.98,7800,8555,91.17
 2026-12-16T19:46:08Z,20b084e,1541,feat: add support for OnInfoWindowCloseListener on MarkerManager and ClusterManager,unit,ui,138,151,91.39,52,68,76.47,697,799,87.23
 2026-12-16T19:46:08Z,20b084e,1541,feat: add support for OnInfoWindowCloseListener on MarkerManager and ClusterManager,unit,TOTAL,6022,7716,78.05,2466,4305,57.28,35801,47098,76.01
+2026-12-18T14:08:17Z,40381d0,1886,chore(deps): update android-maps-testing to 1.0.0,unit,clustering,2035,2686,75.76,713,1298,54.93,11029,14609,75.49
+2026-12-18T14:08:17Z,40381d0,1886,chore(deps): update android-maps-testing to 1.0.0,unit,data,2192,3040,72.11,1140,2261,50.42,14304,21064,67.91
+2026-12-18T14:08:17Z,40381d0,1886,chore(deps): update android-maps-testing to 1.0.0,unit,heatmaps,284,310,91.61,139,162,85.8,1971,2071,95.17
+2026-12-18T14:08:17Z,40381d0,1886,chore(deps): update android-maps-testing to 1.0.0,unit,library,1373,1529,89.8,423,516,81.98,7800,8555,91.17
+2026-12-18T14:08:17Z,40381d0,1886,chore(deps): update android-maps-testing to 1.0.0,unit,ui,138,151,91.39,52,68,76.47,697,799,87.23
+2026-12-18T14:08:17Z,40381d0,1886,chore(deps): update android-maps-testing to 1.0.0,unit,TOTAL,6022,7716,78.05,2467,4305,57.31,35801,47098,76.01
