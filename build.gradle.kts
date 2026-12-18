@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import kotlinx.validation.ExperimentalBCVApi
 import java.nio.file.Files
 import java.util.Properties
 
@@ -62,6 +63,12 @@ spotless {
 
 apiValidation {
     ignoredProjects += listOf("demo", "visual-testing", "lint-checks", "maps-utils")
+
+    // Validate the iOS klib ABI of the Kotlin Multiplatform modules (api/<module>.klib.api).
+    @OptIn(ExperimentalBCVApi::class)
+    klib {
+        enabled = true
+    }
 }
 
 val apiDump = tasks.register("apiDump") {
