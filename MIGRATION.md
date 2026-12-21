@@ -148,3 +148,60 @@ try {
     // Handle the read failure or rejected KMZ
 }
 ```
+
+---
+
+## 7. Migrating from `android-maps-utils-visual-testing` to `maps-testing-visual`
+
+`com.google.maps.android:android-maps-utils-visual-testing` is **deprecated** and will be removed in a future major release. The visual testing library has graduated to its own dedicated repository, [android-maps-testing](https://github.com/googlemaps/android-maps-testing), and is published on Maven Central as [`com.google.maps.android:maps-testing-visual`](https://central.sonatype.com/artifact/com.google.maps.android/maps-testing-visual).
+
+### 1. Update Your Gradle Dependency
+
+Replace `android-maps-utils-visual-testing` with `maps-testing-visual` in your `androidTestImplementation` configuration:
+
+```kotlin
+dependencies {
+    // Remove:
+    // androidTestImplementation("com.google.maps.android:android-maps-utils-visual-testing:6.0.0")
+
+    // Add:
+    androidTestImplementation("com.google.maps.android:maps-testing-visual:1.0.0")
+}
+```
+
+Or with a Gradle version catalog (`gradle/libs.versions.toml`):
+
+```toml
+[versions]
+mapsTesting = "1.0.0"
+
+[libraries]
+maps-testing-visual = { module = "com.google.maps.android:maps-testing-visual", version.ref = "mapsTesting" }
+```
+
+### 2. Update Package Imports
+
+Rename imports from `com.google.maps.android.visualtesting` to `com.google.maps.android.testing.visual`:
+
+```kotlin
+// Before
+import com.google.maps.android.visualtesting.GeminiVisualTestHelper
+
+// After
+import com.google.maps.android.testing.visual.BaseVisualTest
+import com.google.maps.android.testing.visual.GeminiVisualTestHelper
+```
+
+### 3. Use the Built-in `BaseVisualTest` and Updated APIs
+
+`maps-testing-visual` includes a ready-to-use `BaseVisualTest` base class and several improvements over the deprecated module:
+
+| Deprecated (`android-maps-utils-visual-testing`) | Replacement (`maps-testing-visual`) |
+| :--- | :--- |
+| Custom copy of `BaseVisualTest` in each project | Built-in `com.google.maps.android.testing.visual.BaseVisualTest` with `captureScreenshot`, frame-stability `waitForMapRendering`, and hybrid golden fallback (`verifyScreenshotWithGoldenFallback`) |
+| `geminiApiKey: String` (BuildConfig only) | `geminiApiKey: String?` (resolves instrumentation args -> system property -> environment variable -> `BuildConfig.GEMINI_API_KEY`) |
+| `GeminiVisualTestHelper.listAvailableModels(apiKey)` | `GeminiVisualTestHelper.queryLatestStableFlashModel(apiKey)` / `getOrResolveModel(apiKey)` (uses a pinned default model unless `LATEST_MODEL` is requested) |
+| `ModelsListResponse` | `ModelListResponse` |
+| Suspend-only helpers | Also provides Java-friendly `analyzeImageBlocking`, `performActionFromPromptBlocking`, and `verifyScreenshotWithGoldenFallbackBlocking` |
+
+For full documentation, hybrid golden baseline setup, and CI emulator tips, see the [`maps-testing-visual` README](https://github.com/googlemaps/android-maps-testing/blob/main/visual-testing/README.md).

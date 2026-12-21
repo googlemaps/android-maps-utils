@@ -17,8 +17,12 @@ package com.google.maps.android.utils.demo
 
 import android.content.Intent
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiScrollable
+import androidx.test.uiautomator.UiSelector
 import androidx.test.uiautomator.Until
+import com.google.maps.android.testing.visual.BaseVisualTest
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import java.util.concurrent.TimeUnit
 
 abstract class RendererVisualTestBase : BaseVisualTest() {
@@ -42,8 +46,8 @@ abstract class RendererVisualTestBase : BaseVisualTest() {
         if (element != null) {
             element.click()
         } else {
-            val scrollable = androidx.test.uiautomator.UiScrollable(
-                androidx.test.uiautomator.UiSelector().scrollable(true),
+            val scrollable = UiScrollable(
+                UiSelector().scrollable(true),
             )
             val scrolled = try {
                 if (scrollable.exists()) {
@@ -60,7 +64,12 @@ abstract class RendererVisualTestBase : BaseVisualTest() {
             if (scrolledElement != null) {
                 scrolledElement.click()
             } else {
-                helper.performActionFromPrompt("Click the $label button or chip", uiDevice, geminiApiKey)
+                val apiKey = geminiApiKey
+                assumeTrue(
+                    "Skipping AI UI action for '$label': GEMINI_API_KEY was not found.",
+                    !apiKey.isNullOrBlank(),
+                )
+                helper.performActionFromPrompt("Click the $label button or chip", uiDevice, apiKey!!)
             }
         }
 
@@ -104,7 +113,12 @@ abstract class RendererVisualTestBase : BaseVisualTest() {
             Then explain your reasoning.
             """.trimIndent()
 
-        val response = helper.analyzeImage(screenshotBitmap, prompt, geminiApiKey)
+        val apiKey = geminiApiKey
+        assumeTrue(
+            "Skipping visual verification for '$description': GEMINI_API_KEY was not found.",
+            !apiKey.isNullOrBlank(),
+        )
+        val response = helper.analyzeImage(screenshotBitmap, prompt, apiKey!!)
         println("Gemini Verification for '$description': $response")
 
         assertTrue(

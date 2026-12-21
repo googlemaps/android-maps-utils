@@ -86,3 +86,13 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.uiautomator)
 }
+
+mavenPublishing {
+    pom {
+        name.set("android-maps-utils-visual-testing (Deprecated)")
+        description.set(
+            "DEPRECATED: Use com.google.maps.android:maps-testing-visual from " +
+                "https://github.com/googlemaps/android-maps-testing instead.",
+        )
+    }
+}
