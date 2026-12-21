@@ -22,7 +22,6 @@ plugins {
     // Builds the release variants that :baselineprofile runs to generate the libraries' profiles.
     id("androidx.baselineprofile")
     id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")
-    id("org.jetbrains.kotlin.plugin.serialization") version libs.versions.kotlin.get()
     alias(libs.plugins.compose.compiler)
 }
 

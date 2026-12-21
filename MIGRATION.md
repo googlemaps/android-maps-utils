@@ -162,7 +162,7 @@ Replace `android-maps-utils-visual-testing` with `maps-testing-visual` in your `
 ```kotlin
 dependencies {
     // Remove:
-    // androidTestImplementation("com.google.maps.android:android-maps-utils-visual-testing:6.0.0")
+    // androidTestImplementation("com.google.maps.android:android-maps-utils-visual-testing:<version>")
 
     // Add:
     androidTestImplementation("com.google.maps.android:maps-testing-visual:1.0.0")
