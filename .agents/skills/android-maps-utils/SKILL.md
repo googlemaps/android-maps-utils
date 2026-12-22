@@ -174,4 +174,4 @@ UnitsConverter customConverter = UnitsConverter.create(
 
 ## 3. Best Practices
 1. **Performance:** For massive datasets (e.g., parsing huge GeoJSON files), do not block the main thread. Parse on a background dispatcher and only call `layer.addLayerToMap()` on the UI thread.
-2. **Custom Renderers:** If the user wants custom cluster icons, extend `DefaultClusterRenderer` and override `onBeforeClusterItemRendered` and `onBeforeClusterRendered`.
+2. **Custom Renderers:** If the user wants custom cluster icons, extend `DefaultClusterRenderer` and override `onBeforeClusterItemRendered` and `onBeforeClusterRendered`. For TalkBack, override `getClusterContentDescription` and `getClusterItemContentDescription`; they apply only when a marker is created, so put text that changes in the marker title instead.

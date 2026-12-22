@@ -337,7 +337,9 @@ public class com/google/maps/android/clustering/view/ClusterRendererMultipleItem
 	protected fun getBucket (Lcom/google/maps/android/clustering/Cluster;)I
 	public fun getBuckets ()Ljava/util/List;
 	public fun getCluster (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/maps/android/clustering/Cluster;
+	protected fun getClusterContentDescription (Lcom/google/maps/android/clustering/Cluster;)Ljava/lang/String;
 	public fun getClusterItem (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/maps/android/clustering/ClusterItem;
+	protected fun getClusterItemContentDescription (Lcom/google/maps/android/clustering/ClusterItem;)Ljava/lang/String;
 	protected fun getClusterText (I)Ljava/lang/String;
 	public fun getClusterTextAppearance (I)I
 	public fun getColor (I)I
@@ -408,7 +410,9 @@ public class com/google/maps/android/clustering/view/DefaultAdvancedMarkersClust
 	protected fun getBucket (Lcom/google/maps/android/clustering/Cluster;)I
 	public fun getBuckets ()Ljava/util/List;
 	public fun getCluster (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/maps/android/clustering/Cluster;
+	protected fun getClusterContentDescription (Lcom/google/maps/android/clustering/Cluster;)Ljava/lang/String;
 	public fun getClusterItem (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/maps/android/clustering/ClusterItem;
+	protected fun getClusterItemContentDescription (Lcom/google/maps/android/clustering/ClusterItem;)Ljava/lang/String;
 	protected fun getClusterText (I)Ljava/lang/String;
 	public fun getClusterTextAppearance (I)I
 	public fun getColor (I)I
@@ -464,7 +468,9 @@ public class com/google/maps/android/clustering/view/DefaultClusterRenderer : co
 	protected fun getBucket (Lcom/google/maps/android/clustering/Cluster;)I
 	public fun getBuckets ()Ljava/util/List;
 	public fun getCluster (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/maps/android/clustering/Cluster;
+	protected fun getClusterContentDescription (Lcom/google/maps/android/clustering/Cluster;)Ljava/lang/String;
 	public fun getClusterItem (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/maps/android/clustering/ClusterItem;
+	protected fun getClusterItemContentDescription (Lcom/google/maps/android/clustering/ClusterItem;)Ljava/lang/String;
 	protected fun getClusterText (I)Ljava/lang/String;
 	public fun getClusterTextAppearance (I)I
 	public fun getColor (I)I
