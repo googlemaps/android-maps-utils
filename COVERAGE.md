@@ -11,16 +11,16 @@ be edited by hand.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering `library`, `clustering`, `data`, `heatmaps`, `ui`.
 
-Measured at `40381d0` (#1886), recorded 2026-12-18T14:08:17Z.
+Measured at `0df8b9e` (#1885), recorded 2026-12-22T18:12:42Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `clustering` | 2,035/2,686 | 75.76% | `███████████████░░░░░` | 713/1,298 | 54.93% |
+| `clustering` | 2,156/2,698 | 79.91% | `████████████████░░░░` | 801/1,310 | 61.15% |
 | `data` | 2,192/3,040 | 72.11% | `██████████████░░░░░░` | 1,140/2,261 | 50.42% |
 | `heatmaps` | 284/310 | 91.61% | `██████████████████░░` | 139/162 | 85.80% |
 | `library` | 1,373/1,529 | 89.80% | `██████████████████░░` | 423/516 | 81.98% |
 | `ui` | 138/151 | 91.39% | `██████████████████░░` | 52/68 | 76.47% |
-| **TOTAL** | 6,022/7,716 | 78.05% | `████████████████░░░░` | 2,467/4,305 | 57.31% |
+| **TOTAL** | 6,143/7,728 | 79.49% | `████████████████░░░░` | 2,555/4,317 | 59.18% |
 
 ## Trend (last 30 commits)
 
@@ -28,6 +28,7 @@ Total line coverage, newest first.
 
 | Date | Commit | PR | Line % | Change | Subject |
 | --- | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | `0df8b9e` | #1885 | 79.49% | +1.44 | feat(clustering): let renderers set content descriptions for cluster and item markers |
 | 2026-12-18 | `40381d0` | #1886 | 78.05% | 0.00 | chore(deps): update android-maps-testing to 1.0.0 |
 | 2026-12-16 | `20b084e` | #1541 | 78.05% | +7.39 | feat: add support for OnInfoWindowCloseListener on MarkerManager and ClusterManager |
 | 2026-12-16 | `eea9549` | #1883 | 70.66% | 0.00 | build(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.1 in the github-actions-minor-and-patch group |
@@ -57,4 +58,3 @@ Total line coverage, newest first.
 | 2026-11-23 | `257b42c` | #1862 | 64.44% | 0.00 | chore: add maintainer as code owner of .github |
 | 2026-11-19 | `d0dc4f7` | #1855 | 64.44% | 0.00 | build(deps): bump peter-evans/create-pull-request |
 | 2026-11-19 | `3463954` | #1856 | 64.44% | 0.00 | build(deps): bump the gradle-minor-and-patch group with 2 updates |
-| 2026-11-13 | `4df2704` | #1852 | 64.44% | 0.00 | chore(deps): bump Gradle wrapper to 9.9.1 |
