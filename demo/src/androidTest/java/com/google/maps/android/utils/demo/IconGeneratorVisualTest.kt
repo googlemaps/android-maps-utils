@@ -19,8 +19,10 @@ import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
+import com.google.maps.android.testing.visual.BaseVisualTest
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -90,7 +92,12 @@ class IconGeneratorVisualTest : BaseVisualTest() {
         val screenshotBitmap = captureScreenshot("clustering_screenshot.png")
 
         // --- STEP 3: Analyze the image using Gemini ---
-        val geminiResponse = helper.analyzeImage(screenshotBitmap, prompt, geminiApiKey)
+        val apiKey = geminiApiKey
+        assumeTrue(
+            "Skipping testIconMarkers: GEMINI_API_KEY was not found.",
+            !apiKey.isNullOrBlank(),
+        )
+        val geminiResponse = helper.analyzeImage(screenshotBitmap, prompt, apiKey!!)
 
         // --- STEP 4: Assert on Gemini's response ---
         println("Gemini's analysis: $geminiResponse")

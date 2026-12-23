@@ -19,8 +19,10 @@ import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
+import com.google.maps.android.testing.visual.BaseVisualTest
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertNotNull
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,8 +42,13 @@ class ClusteringVisualTest : BaseVisualTest() {
 
     @Test
     fun naturalLanguageClickTest() = runBlocking {
+        val apiKey = geminiApiKey
+        assumeTrue(
+            "Skipping naturalLanguageClickTest: GEMINI_API_KEY was not found.",
+            !apiKey.isNullOrBlank(),
+        )
         // Use a natural language prompt to perform the click action
-        helper.performActionFromPrompt("Click the CLUSTERING button", uiDevice, geminiApiKey)
+        helper.performActionFromPrompt("Click the CLUSTERING button", uiDevice, apiKey!!)
 
         // Wait for the clustering screen to load and map to render
         TimeUnit.SECONDS.sleep(5)

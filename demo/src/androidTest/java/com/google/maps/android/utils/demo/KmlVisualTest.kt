@@ -20,8 +20,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
 import com.google.common.truth.Truth.assertWithMessage
+import com.google.maps.android.testing.visual.BaseVisualTest
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import kotlin.time.Duration.Companion.seconds
@@ -66,7 +68,12 @@ class KmlVisualTest : BaseVisualTest() {
             """.trimIndent()
 
         // --- STEP 3: Analyze the image using Gemini ---
-        val geminiResponse = helper.analyzeImage(screenshotBitmap, prompt, geminiApiKey)
+        val apiKey = geminiApiKey
+        assumeTrue(
+            "Skipping verifyKmlLayerOverlay: GEMINI_API_KEY was not found.",
+            !apiKey.isNullOrBlank(),
+        )
+        val geminiResponse = helper.analyzeImage(screenshotBitmap, prompt, apiKey!!)
 
         // --- STEP 4: Assert on Gemini's response ---
         assertWithMessage(

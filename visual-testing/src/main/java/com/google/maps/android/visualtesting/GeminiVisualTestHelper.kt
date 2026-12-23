@@ -44,7 +44,24 @@ import java.io.ByteArrayOutputStream
  *
  * To use this class, you need a Gemini API key. You can get one from Google AI Studio:
  * https://makersuite.google.com/app/apikey
+ *
+ * @deprecated `com.google.maps.android:android-maps-utils-visual-testing` is deprecated and will
+ * be removed in a future major release. Migrate to `com.google.maps.android:maps-testing-visual`
+ * from [android-maps-testing](https://github.com/googlemaps/android-maps-testing)
+ * (`com.google.maps.android.testing.visual.GeminiVisualTestHelper`). See `MIGRATION.md` for
+ * migration instructions.
  */
+@Deprecated(
+    message = "android-maps-utils-visual-testing is deprecated and will be removed in a future " +
+        "major release. Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith(
+        "GeminiVisualTestHelper",
+        "com.google.maps.android.testing.visual.GeminiVisualTestHelper",
+    ),
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
 class GeminiVisualTestHelper {
     private val json =
         Json {
@@ -294,16 +311,42 @@ class GeminiVisualTestHelper {
 }
 
 // --- Data classes for AI Action ---
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("AiAction", "com.google.maps.android.testing.visual.AiAction"),
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
 @Serializable
 data class AiAction(val action: String, val selector: AiSelector, val textValue: String? = null)
 
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("AiSelector", "com.google.maps.android.testing.visual.AiSelector"),
+    level = DeprecationLevel.WARNING,
+)
 @Serializable
 data class AiSelector(val text: String? = null, val contentDescription: String? = null, val resourceId: String? = null)
 
 // --- Data classes for Model Listing ---
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing). Renamed to ModelListResponse.",
+    replaceWith = ReplaceWith("ModelListResponse", "com.google.maps.android.testing.visual.ModelListResponse"),
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
 @Serializable
 data class ModelsListResponse(val models: List<ModelInfo> = emptyList())
 
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("ModelInfo", "com.google.maps.android.testing.visual.ModelInfo"),
+    level = DeprecationLevel.WARNING,
+)
 @Serializable
 data class ModelInfo(
     val name: String,
@@ -312,12 +355,33 @@ data class ModelInfo(
 )
 
 // --- Data classes for Gemini Request/Response ---
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("GeminiRequest", "com.google.maps.android.testing.visual.GeminiRequest"),
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
 @Serializable
 data class GeminiRequest(val contents: List<Content>)
 
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("Content", "com.google.maps.android.testing.visual.Content"),
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
 @Serializable
 data class Content(val parts: List<Part>)
 
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("Part", "com.google.maps.android.testing.visual.Part"),
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
 @Serializable
 data class Part(
     val text: String? = null,
@@ -325,6 +389,12 @@ data class Part(
     val inlineData: InlineData? = null,
 )
 
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("InlineData", "com.google.maps.android.testing.visual.InlineData"),
+    level = DeprecationLevel.WARNING,
+)
 @Serializable
 data class InlineData(
     @SerialName("mime_type")
@@ -332,8 +402,22 @@ data class InlineData(
     val data: String,
 )
 
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("GeminiResponse", "com.google.maps.android.testing.visual.GeminiResponse"),
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
 @Serializable
 data class GeminiResponse(val candidates: List<Candidate> = emptyList())
 
+@Deprecated(
+    message = "Migrate to com.google.maps.android:maps-testing-visual " +
+        "(https://github.com/googlemaps/android-maps-testing).",
+    replaceWith = ReplaceWith("Candidate", "com.google.maps.android.testing.visual.Candidate"),
+    level = DeprecationLevel.WARNING,
+)
+@Suppress("DEPRECATION")
 @Serializable
 data class Candidate(val content: Content)

@@ -20,7 +20,7 @@ the 4.x to modular layout mapping.
 | `maps-utils` | Aggregator artifact, transitively includes the modules above |
 | `lint-checks` | Custom Lint rules shipped with the library |
 | `demo` | Demo app exercising the utilities |
-| `visual-testing` | Screenshot/visual regression test harness |
+| `visual-testing` | Deprecated screenshot/visual test harness (migrated to `com.google.maps.android:maps-testing-visual`) |
 
 Shared Gradle conventions are in `build-logic/` (included build).
 
